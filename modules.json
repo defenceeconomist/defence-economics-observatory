@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "supplier-monitor",
+    "output": "defenceeconomist/repos/stockmonitor/_site",
+    "probe": "assets/dashboard.json"
+  },
+  {
+    "slug": "parliament-watch",
+    "output": "defenceeconomist/repos/parliament-watch/dist",
+    "probe": "snapshot.json"
+  },
+  {
+    "slug": "dpe-index",
+    "output": "defenceeconomist/repos/dpeindex/data/local-artifacts/mcp-updates/20261211T090457Z-5fea0389/release/site",
+    "probe": "release.json"
+  },
+  {
+    "slug": "dis-toc",
+    "output": "defenceeconomist/repos/dis-toc",
+    "probe": "data/non-editable/graph.json",
+    "include": [
+      "index.html",
+      "dashboard.html",
+      "dip.html",
+      "evaluability-assessment.html",
+      "evaluation.html",
+      "implementation-measures.html",
+      "monitoring.html",
+      "tracker.html",
+      "css",
+      "js",
+      "data/editable",
+      "data/non-editable",
+      "vendor",
+      "reports/defence-industrial-strategy-theory-of-change-report.docx"
+    ]
+  },
+  {
+    "slug": "atlas/spending",
+    "output": "defenceeconomist/repos/atlas-spending/site",
+    "probe": "data/sipri.json"
+  },
+  {
+    "slug": "atlas/conflict",
+    "output": "defenceeconomist/repos/atlas-conflict/site",
+    "probe": "data/fatalities.json"
+  },
+  {
+    "slug": "atlas/migration",
+    "output": "defenceeconomist/repos/atlas-migration/site",
+    "probe": "country-flow-summary.json"
+  }
+]

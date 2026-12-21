@@ -1,5 +1,5 @@
-import {catalogue,categories,filterCatalogue} from './catalogue.js?v=20261215-1';
-import {loaders,refreshAtlas,refreshPanel} from './adapters.js?v=20261215-1';
+import {catalogue,categories,filterCatalogue} from './catalogue.js?v=20261221-1';
+import {loaders,refreshAtlas,refreshPanel} from './feeds.js?v=20261221-1';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=value=>value==null?'Unavailable':value.toLocaleString('en-GB');
@@ -74,7 +74,7 @@ function renderPrices({rows}) {
 function renderEvaluations({entries}) {
  if (!entries.length) return '<p class="placeholder">No dated, reviewed entries available.</p>';
  const items = entries.map(entry=>`<li>
-  <a href="${esc(entry.url)}">${esc(entry.title)}</a>
+  ${entry.url?`<a href="${esc(entry.url)}">${esc(entry.title)}</a>`:`<strong>${esc(entry.title)}</strong>`}
   <p class="feed-meta">${esc(entry.country)} · Report ${esc(entry.reportDate || 'date unavailable')} · Reviewed ${date(entry.reviewed)}</p>
   <p class="evaluation-relevance"><strong>MOD relevance</strong> ${esc(entry.relevance || 'Relevance note unavailable.')}</p>
  </li>`).join('');

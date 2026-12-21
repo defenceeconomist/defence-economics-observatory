@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142b35">
+  <title>Defence Atlas</title>
+  <link rel="stylesheet" href="./hub.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-current="page">Defence Atlas</a>
+    <a href="/">Defence Economics Observatory</a>
+  </header>
+  <main>
+    <h1>Defence Atlas</h1>
+    <p class="intro">Explore published snapshots of military expenditure, organised violence and migration.</p>
+    <nav class="modules" aria-label="Atlas maps">
+      <a class="module spending" href="./spending/">
+        <span class="source">SIPRI Military Expenditure Database · Latest observation {{spending_year}}</span>
+        <h2>Defence spending</h2>
+        <p>Compare national military expenditure and shares of GDP.</p>
+        <span class="action">Open defence spending map</span>
+      </a>
+      <a class="module conflict" href="./conflict/">
+        <span class="source">Uppsala Conflict Data Program · Latest observation {{conflict_year}}</span>
+        <h2>Conflict</h2>
+        <p>Compare estimated direct deaths from organised violence across countries and years.</p>
+        <span class="action">Open conflict map</span>
+      </a>
+      <a class="module migration" href="./migration/">
+        <span class="source">Gaskin &amp; Abel · Latest country-flow estimate {{migration_year}}</span>
+        <h2>Migration flows</h2>
+        <p>Explore estimated moves between countries and documented land and sea corridors.</p>
+        <span class="action">Open migration map</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
