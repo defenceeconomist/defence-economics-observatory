@@ -42,7 +42,11 @@ def validate(root):
     root = root.resolve()
     require_file(root, "/index.html")
     for path in root.rglob("*"):
-        if path.is_symlink() or any(part.startswith(".") for part in path.relative_to(root).parts):
+        hidden_release_files = {".nojekyll", ".observatory-release.json"}
+        if path.is_symlink() or any(
+            part.startswith(".") and part not in hidden_release_files
+            for part in path.relative_to(root).parts
+        ):
             raise ValueError(f"Unsafe deploy path: {path.relative_to(root)}")
         if path.is_file() and path.stat().st_size >= 95_000_000:
             raise ValueError(f"File exceeds the release size limit: {path.relative_to(root)}")

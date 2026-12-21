@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e29">
+  <meta name="description" content="Explore annual estimates of deaths from organized violence around the world.">
+  <title>World Conflict Map · Defence Atlas</title>
+  <link rel="stylesheet" href="./assets/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./assets/leaflet.js"></script>
+  <script defer src="../nav.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <atlas-navigation data-current="conflict"><a href="../">Defence Atlas</a></atlas-navigation>
+  <header class="topbar">
+    <h1>World Conflict Map</h1>
+    <div class="tabs" role="tablist" aria-label="Conflict map views">
+      <button type="button" id="map-tab" role="tab" aria-controls="map-panel" aria-selected="true">Map</button>
+      <button type="button" id="data-tab" role="tab" aria-controls="data-panel" aria-selected="false" tabindex="-1">Data</button>
+    </div>
+    <div class="filters">
+      <label for="year">Year</label>
+      <select id="year" disabled></select>
+      <label class="compare-control">
+        <input id="compare-year" type="checkbox" aria-describedby="comparison-status" disabled>
+        Compare with previous year
+      </label>
+      <span id="release" class="release"></span>
+      <span id="comparison-status" class="comparison-status" role="status" hidden></span>
+    </div>
+  </header>
+  <main>
+    <div id="load-error" class="notice load-error" role="alert" hidden></div>
+    <section id="map-panel" role="tabpanel" aria-labelledby="map-tab">
+      <div class="map-frame">
+        <p id="map-instructions" class="visually-hidden">Use the arrow keys to pan and plus or minus to zoom. The Data tab also lets you select a country on the map.</p>
+        <div id="map" role="region" aria-label="Interactive world map" aria-describedby="map-instructions"></div>
+        <p id="map-status" class="map-status" role="status">Loading world map…</p>
+        <div id="map-controls" class="map-controls" hidden>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="reset-map">Reset</button>
+        </div>
+        <div id="legend" class="legend" aria-label="Map legend" hidden>
+          <h2 id="legend-title">Estimated direct deaths</h2>
+          <ul id="legend-bands"></ul>
+          <a href="https://www.naturalearthdata.com/">Natural Earth boundaries</a>
+        </div>
+        <aside id="country-detail" class="country-detail" aria-labelledby="country-heading" hidden>
+          <button type="button" id="close-country" aria-label="Close country details">×</button>
+          <div id="country-content" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="data-panel" role="tabpanel" aria-labelledby="data-tab" hidden>
+      <div class="data-content">
+        <p id="data-status" role="status">Loading annual data…</p>
+        <div id="statistics" hidden>
+          <h2 id="data-heading">Worldwide estimates</h2>
+          <dl class="cards">
+            <div><dt>Estimated direct deaths</dt><dd id="total-best"></dd><dd class="secondary" id="total-range"></dd><dd class="secondary" id="change-best" hidden></dd></div>
+            <div><dt>Identified civilian deaths</dt><dd id="total-civilians"></dd><dd class="secondary" id="change-civilians" hidden></dd></div>
+            <div><dt>Countries with recorded deaths</dt><dd id="countries-affected"></dd><dd class="secondary" id="change-affected" hidden></dd></div>
+          </dl>
+          <p class="notice" id="range-note" hidden>Some published estimates are out of order. The figures retain the original UCDP values. See the marked rows.</p>
+          <div class="search">
+            <label for="country-search">Find a country</label>
+            <input id="country-search" type="search" placeholder="Search by country name">
+            <p id="result-count" role="status"></p>
+          </div>
+          <table>
+            <caption class="visually-hidden">Published country estimates ranked by estimated direct deaths</caption>
+            <thead><tr><th scope="col">Country</th><th scope="col">Estimated direct deaths</th></tr></thead>
+            <tbody id="country-rows"></tbody>
+          </table>
+        </div>
+        <section class="method" aria-labelledby="method-title">
+          <h2 id="method-title">Sources and methods</h2>
+          <p>UCDP estimates direct deaths from state-based violence, non-state violence, and one-sided violence. The figures exclude indirect deaths, such as those from hunger or disease. UCDP applies a threshold of 25 direct deaths in a calendar year before including a pair of opposing actors or an actor targeting civilians. A recorded zero can therefore coexist with violence below the source’s inclusion threshold.</p>
+          <p>Worldwide estimates sum all published country-year rows. The map uses present-day Natural Earth boundaries with a crosswalk to UCDP country codes. Some historical entries have no comparable shape and appear only in the table. Some present-day areas drawn on the map have no separate UCDP series. The table preserves UCDP country names.</p>
+          <p>Year-over-year changes subtract the preceding year’s best estimate from the selected year’s. Country comparisons require records for both years and consistent geographic assignment. Percentage changes are shown when the prior estimate is above zero.</p>
+          <p>Source: <a href="https://ucdp.uu.se/downloads/#orgviocy">UCDP Country-Year Dataset on Organized Violence within Country Borders</a>, Uppsala Conflict Data Program, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a id="codebook" href="https://ucdp.uu.se/downloads/">Codebook</a>. Boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/">Natural Earth</a>.</p>
+          <p>Davies, S., Pettersson, T. and Öberg, M. (2026). <a href="https://doi.org/10.1093/jopres/xjag046">Organized violence 1989–2025, and violent political protests</a>. <em>Journal of Peace Research</em>. Sundberg, R. and Melander, E. (2013). <a href="https://doi.org/10.1177/0022343313484347">Introducing the UCDP Georeferenced Event Dataset</a>. <em>Journal of Peace Research</em>, 50(4), 523–532.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Defence Investment Plan coverage tracker</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/dip-tracker.css" />
+    <link rel="stylesheet" href="css/tracker-shared.css" />
+    <script src="vendor/d3.min.js"></script>
+  </head>
+  <body class="static-page tracker-page standard-tracker-page dip-page site-navigation-page monitoring-section-page">
+    <main class="tracker-shell dip-shell">
+      <header class="site-header">
+        <div class="site-header-primary">
+          <a class="site-brand" href="index.html" aria-label="Defence Industrial Strategy Monitoring and Evaluation — Home">
+            <span>Defence Industrial Strategy</span>
+            <strong>Monitoring and Evaluation</strong>
+          </a>
+          <nav class="site-global-nav" aria-label="Primary navigation">
+            <a href="dashboard.html">ToC Dashboard</a>
+            <a href="reports/defence-industrial-strategy-theory-of-change-report.docx" download>ToC Report</a>
+            <a href="monitoring.html" aria-current="true">Monitoring</a>
+            <a href="evaluation.html">Evaluation</a>
+          <a href="/observatory/">Defence Economics Observatory</a></nav>
+        </div>
+        <nav class="site-section-nav" aria-label="Monitoring section navigation">
+          <div class="site-section-nav-inner">
+            <span class="site-section-label">Monitoring</span>
+            <div class="site-section-links">
+              <a href="monitoring.html">Monitoring report</a>
+              <a href="implementation-measures.html">Implementation measures</a>
+              <a href="tracker.html">Policy tracker</a>
+              <a href="dip.html" aria-current="page">DIP tracker</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <header class="tracker-header report-hero">
+        <span class="launch-kicker report-kicker">Defence Investment Plan 2026</span>
+        <h1>Investment coverage tracker</h1>
+        <p>Reviewed analytical mappings from named Defence Investment Plan commitments to Defence Industrial Strategy outcomes and actions.</p>
+      </header>
+      <aside class="report-guidance"><strong>How to read this tracker</strong><span>Mappings are analytical, not official government classifications. Amounts overlap across portfolios and programmes and must not be added together.</span></aside>
+      <section class="tracker-controls" aria-labelledby="dip-filter-heading">
+        <div class="tracker-controls-title"><h2 id="dip-filter-heading">Filter commitments</h2><button id="dip-clear" type="button">Clear filters</button></div>
+        <div class="tracker-filter-grid dip-filter-grid">
+          <label class="tracker-search">Search<input id="dip-search" type="search" placeholder="Commitment, summary or rationale" /></label>
+          <label>Theme<select id="dip-theme"><option value="">All themes</option></select></label>
+          <label>DIS chapter<select id="dip-chapter"><option value="">All chapters</option></select></label>
+          <label>Outcome or action<select id="dip-mapping"><option value="">All outcomes and actions</option></select></label>
+          <label>Mapping strength<select id="dip-strength"><option value="">All strengths</option><option value="direct">Direct</option><option value="supporting">Supporting</option></select></label>
+          <label>Funding<select id="dip-funding"><option value="">Quantified and unquantified</option><option value="quantified">Quantified</option><option value="unquantified">Unquantified</option></select></label>
+          <label>Timeframe<select id="dip-timeframe"><option value="">All timeframes</option></select></label>
+        </div>
+      </section>
+      <div id="dip-status" class="tracker-status" role="status" aria-live="polite">Loading reviewed commitments...</div>
+      <div class="dip-layout">
+        <section class="dip-matrix-region" aria-labelledby="matrix-heading">
+          <div class="dip-section-heading"><div><h2 id="matrix-heading">DIS coverage matrix</h2><p>Expand an outcome to inspect action-level mappings.</p></div><div class="dip-legend"><span><i class="direct"></i>Direct</span><span><i class="supporting"></i>Supporting</span><span><i class="unmapped"></i>Unmapped</span></div></div>
+          <div class="dip-matrix-scroll"><table class="dip-matrix"><thead><tr><th scope="col">DIS outcome or action</th><th scope="col">Mapped DIP commitments</th></tr></thead><tbody id="dip-matrix-body"></tbody></table></div>
+        </section>
+        <aside id="dip-detail" class="dip-detail" aria-labelledby="dip-detail-title"><div class="dip-detail-placeholder"><h2 id="dip-detail-title">Commitment detail</h2><p>Select a commitment in the matrix to inspect its source and mapping.</p></div></aside>
+      </div>
+    </main>
+    <script src="js/dip.js"></script>
+  </body>
+</html>

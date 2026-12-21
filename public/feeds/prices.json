@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "category": "Weapons and ammunition",
+      "input": {
+        "period": "2026-10",
+        "value": 162.4
+      },
+      "output": {
+        "period": "2026-10",
+        "value": 165.7
+      }
+    },
+    {
+      "category": "Aircraft and spacecraft",
+      "input": {
+        "period": "2026-10",
+        "value": 168
+      },
+      "output": {
+        "period": "2026-10",
+        "value": 125.6
+      }
+    },
+    {
+      "category": "Ships and boats",
+      "input": {
+        "period": "2026-10",
+        "value": 156.2
+      },
+      "output": {
+        "period": "2026-10",
+        "value": 129.3
+      }
+    },
+    {
+      "category": "Electronics and optical products",
+      "input": {
+        "period": "2026-10",
+        "value": 145.5
+      },
+      "output": {
+        "period": "2026-10",
+        "value": 125.2
+      }
+    },
+    {
+      "category": "Electrical equipment",
+      "input": {
+        "period": "2026-10",
+        "value": 155.4
+      },
+      "output": {
+        "period": "2026-10",
+        "value": 147.2
+      }
+    },
+    {
+      "category": "Machinery and equipment",
+      "input": {
+        "period": "2026-10",
+        "value": 159.2
+      },
+      "output": {
+        "period": "2026-10",
+        "value": 147.9
+      }
+    }
+  ],
+  "sourceDate": "2026-11-30",
+  "warnings": []
+}

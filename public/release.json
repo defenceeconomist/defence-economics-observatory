@@ -1,0 +1,11 @@
+{
+  "modules": {
+    "supplier-monitor": "assets/dashboard.json",
+    "parliament-watch": "snapshot.json",
+    "dpe-index": "release.json",
+    "dis-toc": "data/non-editable/graph.json",
+    "atlas/spending": "data/sipri.json",
+    "atlas/conflict": "data/fatalities.json",
+    "atlas/migration": "country-flow-summary.json"
+  }
+}

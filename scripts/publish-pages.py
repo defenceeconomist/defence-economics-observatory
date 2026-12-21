@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and replace the Observatory subtree in defenceeconomist.github.io."""
+"""Build the deployable Observatory site inside this repository."""
 
 import argparse
 import json
@@ -60,13 +60,10 @@ def rewrite_feeds(root):
         path.write_text(json.dumps(visit(data), indent=2) + "\n")
 
 
-def publish(workspace, pages_repo):
-    pages_repo = pages_repo.resolve()
-    if not (pages_repo / ".git").is_dir():
-        raise ValueError(f"Not a Git repository: {pages_repo}")
-    target = pages_repo / "observatory"
+def publish(workspace, target):
+    target = target.resolve()
     if target.exists() and not (target / ".observatory-release.json").is_file():
-        raise ValueError(f"Refusing to replace an Observatory directory without its release marker: {target}")
+        raise ValueError(f"Refusing to replace a directory without its release marker: {target}")
 
     with tempfile.TemporaryDirectory(prefix="observatory-pages-") as scratch:
         release = Path(scratch) / "release"
@@ -77,9 +74,10 @@ def publish(workspace, pages_repo):
         rewrite_feeds(release)
         (release / ".nojekyll").touch()
         (release / ".observatory-release.json").write_text(
-            json.dumps({"path": BASE, "source": "private.defenceeconomist.com"}, indent=2) + "\n"
+            json.dumps({"path": BASE, "source": "defence-economics-observatory"}, indent=2) + "\n"
         )
-        stage = Path(tempfile.mkdtemp(prefix=".observatory-stage-", dir=pages_repo)) / "observatory"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        stage = Path(tempfile.mkdtemp(prefix=".observatory-stage-", dir=target.parent)) / target.name
         shutil.copytree(release, stage)
         if target.exists():
             shutil.rmtree(target)
@@ -89,11 +87,11 @@ def publish(workspace, pages_repo):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pages_repo", type=Path, help="checkout of defenceeconomist.github.io")
+    parser.add_argument("output", type=Path, help="output directory, usually public/")
     parser.add_argument("--workspace", type=Path, default=WORKSPACE)
     args = parser.parse_args()
-    publish(args.workspace, args.pages_repo)
-    print(f"Published {args.pages_repo.resolve() / 'observatory'}")
+    publish(args.workspace, args.output)
+    print(f"Built {args.output.resolve()}")
 
 
 if __name__ == "__main__":

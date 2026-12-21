@@ -1,0 +1,11 @@
+milestone_id,announcement_id,achieved_date,evidence_strength,assessment_note
+dis-roadmap-2025-01,govuk-national-armaments-director-appointed-2025,2025-10-13,explicit,The GOV.UK announcement states that Rupert Pearce was appointed as National Armaments Director.
+dis-roadmap-2025-03,govuk-defence-industrial-joint-council-first-meeting-2025,2025-06-09,explicit,The inaugural DIJC meeting provides direct evidence that the council had launched.
+dis-roadmap-2025-04,govuk-uk-defence-innovation-launched-2025,2025-07-01,explicit,The GOV.UK announcement describes UKDI as formally established and beginning work that day.
+dis-roadmap-2025-05,govuk-defence-growth-deals-launched-2025,2025-09-07,strong_inference,The announcement launched the funded Defence Growth Deals programme and named its five initial regional deals.
+dis-roadmap-2025-06,govuk-defence-industrial-strategy-statement-2025,2025-09-08,strong_inference,The delivered ministerial statement describes the new Office of Defence Exports and Government-to-Government exports structure in operation.
+dis-roadmap-2025-08,govuk-defence-investment-plan-2026,2026-06-30,explicit,The Defence Investment Plan was published on GOV.UK on this date.
+dis-roadmap-2025-09,govuk-defence-firms-incentivised-to-deliver-on-time-as-mod-ties-profit-a378c88e,2026-05-14,strong_inference,The announced SSCR reforms provide the first reviewed public evidence of outcomes from the contracting review.
+dis-roadmap-2026-01,govuk-red-tape-to-be-slashed-as-mod-launches-new-team-to-back-british--b58c3c73,2026-01-27,explicit,The GOV.UK announcement states that the Defence Office for Small Business Growth was established that day.
+dis-roadmap-2026-07,govuk-defence-technical-excellence-colleges-2026,2026-04-14,strong_inference,The official announcement names the five Defence Technical Excellence Colleges and states that the wider cohort began delivery from April 2026.
+dis-roadmap-2026-04,govuk-defence-finance-investment-strategy-2026,2026-12-01,explicit,"Official publication page records publication of the Defence Finance and Investment Strategy on 1 December 2026. The date establishes strategy launch, not implementation of all its measures."

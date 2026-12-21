@@ -1,0 +1,360 @@
+.evaluation-page {
+  min-height: 100%;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.evaluation-shell {
+  width: min(1500px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding-bottom: 5rem;
+}
+
+.evaluation-article {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.evaluation-hero {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 820px;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem;
+}
+
+.evaluation-hero h1 {
+  max-width: 800px;
+  margin: 0;
+  color: var(--ink-strong);
+  font: 700 clamp(2.4rem, 6vw, 4.2rem) / 1.02 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.evaluation-hero p {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.definition-callout {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.5rem 0 1.5rem 1.25rem;
+  border-left: 4px solid var(--mod-dark-yellow);
+  color: var(--ink);
+  background: transparent;
+}
+
+.definition-callout > span,
+.section-kicker,
+.next-step > span {
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.definition-callout h2,
+.definition-callout p {
+  max-width: 780px;
+  margin: 0;
+}
+
+.definition-callout h2 {
+  color: var(--ink-strong);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.definition-callout a,
+.definition-callout a:visited {
+  width: fit-content;
+  color: var(--ink-strong);
+  font-weight: 800;
+}
+
+.definition-callout a:hover {
+  color: var(--mod-muted-blue);
+}
+
+.evaluation-section,
+.sources {
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(2.4rem, 5vw, 3.6rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.evaluation-section h2,
+.sources h2,
+.next-step h2 {
+  max-width: 780px;
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  line-height: 1.08;
+}
+
+.evaluation-section > p,
+.evaluation-section > a,
+.sources ul,
+.sources ol {
+  max-width: 780px;
+  margin: 0;
+}
+
+.evaluation-section > a,
+.text-link {
+  width: fit-content;
+  font-weight: 800;
+}
+
+.reason-grid,
+.comparison-grid,
+.input-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.comparison-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reason-grid article,
+.comparison-grid article,
+.input-links a {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.reason-grid h3,
+.reason-grid p,
+.comparison-grid h3,
+.comparison-grid p,
+.requirement-callout h3,
+.requirement-callout p,
+.example-card h3,
+.example-card p,
+.assessment-steps h3,
+.assessment-steps p,
+.input-links span {
+  margin: 0;
+}
+
+.comparison-grid span,
+.example-measure span {
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.requirement-callout {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 780px;
+  padding: 1.1rem 0 1.1rem 1.2rem;
+  border-left: 3px solid var(--mod-dark-purple);
+  background: transparent;
+}
+
+.requirement-callout a {
+  width: fit-content;
+  font-weight: 800;
+}
+
+.example-list,
+.assessment-steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.example-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.85fr) minmax(0, 2fr);
+  gap: clamp(1.2rem, 4vw, 2.4rem);
+  padding: 1.3rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.example-measure {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+
+.example-measure strong {
+  color: var(--ink-strong);
+  font-size: 1.45rem;
+}
+
+.example-measure small {
+  color: var(--ink-muted);
+}
+
+.next-step {
+  display: grid;
+  gap: 0.8rem;
+  margin: clamp(3rem, 7vw, 5rem) 0;
+  padding: clamp(1.4rem, 3vw, 2rem) 0;
+  border-top: 4px solid var(--mod-dark-yellow);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  background: transparent;
+}
+
+.next-step h2,
+.next-step p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ink-strong);
+}
+
+.primary-action,
+.primary-action:visited {
+  width: fit-content;
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--mod-dark-blue);
+  color: #ffffff;
+  background: var(--mod-dark-blue);
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.primary-action:hover {
+  color: #ffffff;
+  background: var(--mod-dark-purple);
+}
+
+.sources {
+  padding-top: 0;
+  border: 0;
+}
+
+.sources h2 {
+  font-size: 1.4rem;
+}
+
+.sources ul,
+.sources ol,
+.output-list {
+  padding-left: 1.25rem;
+}
+
+.sources li + li,
+.output-list li + li,
+.assessment-steps li li + li {
+  margin-top: 0.45rem;
+}
+
+.evaluation-article sup a {
+  margin-left: 0.12rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.input-links a {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-strong);
+  text-decoration: none;
+}
+
+.input-links a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.input-links span {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.assessment-steps > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-strong);
+  background: transparent;
+  font-size: 1.35rem;
+  font-weight: 850;
+}
+
+.assessment-steps > li > div:last-child {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.assessment-steps h3 {
+  color: var(--ink-strong);
+  font-size: 1.35rem;
+}
+
+.assessment-steps ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.judgement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.readiness-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.judgement-grid span {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+
+@media (max-width: 760px) {
+  .evaluation-shell {
+    width: min(100% - 1.2rem, 1500px);
+  }
+
+  .reason-grid,
+  .input-links,
+  .judgement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .assessment-steps > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

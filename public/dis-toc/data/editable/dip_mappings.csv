@@ -1,0 +1,30 @@
+commitment_id,outcome_ids,action_ids,mapping_strength,mapping_rationale
+dip-defence-growth-deals,outcome-3-2-1,action-3-2-1-2,direct,The commitment directly funds the DIS action to establish Defence Growth Deals.
+dip-investment-strategy,outcome-3-2-2,action-3-2-2-1,direct,This is the finance and investment strategy named in the DIS action.
+dip-investment-summit-roadmap,outcome-3-2-2,action-3-2-2-6,supporting,Earlier visibility and investor engagement support inward private investment.
+dip-investment-unit,outcome-3-2-2,action-3-2-2-1,supporting,The unit provides the institutional capability needed to implement the finance strategy.
+dip-bbb-access-capital,outcome-3-2-2 | outcome-4-2-3,action-3-2-2-3 | action-4-2-3-1,direct,The DIP restates the DIS route for improving SME access to growth capital.
+dip-skills-package,outcome-3-2-3,action-3-2-3-1 | action-3-2-3-2,direct,The package directly supports the DIS technical-college and careers-pipeline actions.
+dip-nuclear-skills,outcome-3-2-3 | outcome-6-2-5,action-6-2-5-3,direct,This directly delivers the DIS national nuclear skills commitment.
+dip-export-facility,outcome-4-2-5,action-4-2-5-1 | action-4-2-5-4,direct,The facility expands the government export offer and financing capacity.
+dip-growth-test,outcome-4-2-2 | outcome-7-2-3,action-7-2-3-2,direct,The test operationalises balanced strategic factors in acquisition decisions.
+dip-ukdi,outcome-5-2-1 | outcome-5-2-2,action-5-2-1-1 | action-5-2-2-1 | action-5-2-2-2,direct,The investment directly funds the UKDI model and innovation portfolio named in the DIS.
+dip-taskforce-raid,outcome-5-2-2,action-5-2-2-5,direct,The fund directly supports the DIS commitment to use AI for battle-winning advantage.
+dip-project-frontier,outcome-5-2-2 | outcome-5-2-3,action-5-2-2-5 | action-5-2-3-3,direct,FRONTIER builds and deploys the AI capability described by both DIS actions.
+dip-digital-targeting-web,outcome-5-2-3 | outcome-7-2-3,action-5-2-3-2 | action-7-2-3-4,supporting,The programme scales digital solutions and enables digitally integrated acquisition and delivery.
+dip-dstl-laboratory,outcome-5-2-3,,supporting,Modern research infrastructure supports the DIS outcome for a stronger science and technology ecosystem.
+dip-autonomous-systems,outcome-5-2-2 | outcome-7-2-1,action-5-2-2-2 | action-7-2-1-1,supporting,The portfolio demonstrates technology pull-through and gives industry a long-term demand signal.
+dip-uncrewed-systems-centre,outcome-5-2-4,action-5-2-4-3 | action-5-2-4-4,direct,The centre expands test and evaluation capacity and access for uncrewed systems.
+dip-munitions,outcome-6-2-1 | outcome-6-2-2 | outcome-7-2-1,action-6-2-2-1 | action-6-2-2-2 | action-7-2-1-1,direct,Long-term funding and expanded production capacity directly support readiness surge and demand signalling.
+dip-energetics-factories,outcome-6-2-2,action-6-2-2-1 | action-6-2-2-3,direct,New factories and continuous production establish flexible capacity and measurable scalability.
+dip-underwater-infrastructure,outcome-6-2-3,action-6-2-3-4,supporting,The capability addresses security and resilience risks to critical national and defence infrastructure.
+dip-nuclear-enterprise,outcome-6-2-4,action-6-2-4-1 | action-6-2-4-2,direct,The enterprise investment directly delivers the DIS nuclear triple-lock and strategic capability commitments.
+dip-nuclear-fuels,outcome-6-2-4 | outcome-6-2-5,action-6-2-4-2 | action-6-2-5-2,direct,The programme secures nuclear capability while aligning civil and defence nuclear capacity.
+dip-gcap,outcome-7-2-1 | outcome-8-2-3,action-7-2-1-1 | action-8-2-3-5,direct,The programme is a long-term industry signal and a major allied co-development partnership.
+dip-hybrid-navy,outcome-5-2-2 | outcome-7-2-1,action-5-2-2-2 | action-7-2-1-1,supporting,The fleet pulls autonomous technology into service and signals sustained demand.
+dip-modernisation-fund,outcome-7-2-3 | outcome-7-2-4,action-7-2-3-4 | action-7-2-3-6,direct,The fund enables digital acquisition and streamlined decision-making reforms.
+dip-reform-programme,outcome-7-2-3 | outcome-7-2-4,action-7-2-3-1 | action-7-2-3-6,supporting,The reforms support portfolio-led delivery and faster accountable decisions.
+dip-nad-group,outcome-7-2-3 | outcome-8-2-1,action-7-2-3-1 | action-8-2-1-1,direct,The operating model connects portfolio delivery with a new government-industry partnership.
+dip-multilateral-mechanism,outcome-8-2-3,action-8-2-3-1 | action-8-2-3-5,direct,Joint allied procurement directly supports NATO-first industrial collaboration and co-production.
+dip-ukraine-support,outcome-8-2-3,action-8-2-3-4,direct,The commitment sustains the UK-Ukraine defence and industrial partnership.
+dip-annual-reporting,outcome-7-2-1,action-7-2-1-1,supporting,Regular reporting makes the long-term government demand signal visible and accountable.

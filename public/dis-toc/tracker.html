@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>DIS Policy Announcement Tracker</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/policy-tracker.css" />
+    <link rel="stylesheet" href="css/tracker-shared.css" />
+    <script src="vendor/d3.min.js"></script>
+  </head>
+  <body class="static-page tracker-page standard-tracker-page site-navigation-page monitoring-section-page">
+    <main class="tracker-shell">
+      <header class="site-header">
+        <div class="site-header-primary">
+          <a class="site-brand" href="index.html" aria-label="Defence Industrial Strategy Monitoring and Evaluation — Home">
+            <span>Defence Industrial Strategy</span>
+            <strong>Monitoring and Evaluation</strong>
+          </a>
+          <nav class="site-global-nav" aria-label="Primary navigation">
+            <a href="dashboard.html">ToC Dashboard</a>
+            <a href="reports/defence-industrial-strategy-theory-of-change-report.docx" download>ToC Report</a>
+            <a href="monitoring.html" aria-current="true">Monitoring</a>
+            <a href="evaluation.html">Evaluation</a>
+          <a href="/observatory/">Defence Economics Observatory</a></nav>
+        </div>
+        <nav class="site-section-nav" aria-label="Monitoring section navigation">
+          <div class="site-section-nav-inner">
+            <span class="site-section-label">Monitoring</span>
+            <div class="site-section-links">
+              <a href="monitoring.html">Monitoring report</a>
+              <a href="implementation-measures.html">Implementation measures</a>
+              <a href="tracker.html" aria-current="page">Policy tracker</a>
+              <a href="dip.html">DIP tracker</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <header class="tracker-header report-hero">
+        <span class="launch-kicker report-kicker">Defence Industrial Strategy 2025</span>
+        <h1>Policy announcement tracker</h1>
+        <p>Reviewed GOV.UK policy and delivery evidence mapped to named actions in the Defence Industrial Strategy.</p>
+      </header>
+      <section class="tracker-controls" aria-labelledby="filter-heading">
+        <div class="tracker-controls-title">
+          <h2 id="filter-heading">Filter announcements</h2>
+          <button id="clear-filters" type="button">Clear filters</button>
+        </div>
+        <div class="tracker-filter-grid">
+          <label class="tracker-search">Search<input id="tracker-search" type="search" placeholder="Title, summary, organisation or action" /></label>
+          <label>Chapter<select id="chapter-filter"><option value="">All chapters</option></select></label>
+          <label>Outcome or action<select id="action-filter"><option value="">All outcomes and actions</option></select></label>
+          <label>Organisation<select id="organisation-filter"><option value="">All organisations</option></select></label>
+          <label>Content type<select id="content-filter"><option value="">All content types</option></select></label>
+          <label>Evidence status<select id="status-filter"><option value="">All statuses</option></select></label>
+          <label>Year<select id="year-filter"><option value="">All years</option></select></label>
+        </div>
+      </section>
+      <div id="tracker-status" class="tracker-status" role="status" aria-live="polite">Loading reviewed announcements…</div>
+      <section id="announcement-list" class="announcement-list" aria-label="Policy announcements"></section>
+    </main>
+    <script src="js/tracker.js"></script>
+  </body>
+</html>

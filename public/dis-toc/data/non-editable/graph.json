@@ -1,0 +1,73 @@
+{
+  "schema_version": "4.1.0",
+  "source": {
+    "source_title": "Defence Industrial Strategy 2025: Making Defence an Engine for Growth",
+    "source_url": "https://assets.publishing.service.gov.uk/media/68bea3fc223d92d088f01d69/Defence_Industrial_Strategy_2025_-_Making_Defence_an_Engine_for_Growth.pdf",
+    "generated_date": "2026-07-11"
+  },
+  "legend": [
+    {
+      "prefix": "i",
+      "id": "input",
+      "label": "Input",
+      "description": "Teams, funding, authorities, data, partnerships, or other resources needed for delivery.",
+      "color": "#cfe8ff",
+      "stroke": "#2f5d8a"
+    },
+    {
+      "prefix": "a",
+      "id": "activity",
+      "label": "Activity",
+      "description": "Processes or interventions that convert inputs into outputs.",
+      "color": "#ffe3b3",
+      "stroke": "#a66500"
+    },
+    {
+      "prefix": "o",
+      "id": "output",
+      "label": "Output",
+      "description": "Goods, services, policies, tools, agreements, or capabilities produced by the activity.",
+      "color": "#d8f0d2",
+      "stroke": "#5b7f1a"
+    },
+    {
+      "prefix": "c",
+      "id": "outcome",
+      "label": "Outcome",
+      "description": "Near- to medium-term changes expected from the outputs.",
+      "color": "#ffd6cc",
+      "stroke": "#a64b32"
+    },
+    {
+      "prefix": "m",
+      "id": "impact",
+      "label": "Impact",
+      "description": "Longer-term defence, security, economic, or industrial effects.",
+      "color": "#e3d5ff",
+      "stroke": "#5d3f8c"
+    },
+    {
+      "prefix": "as",
+      "id": "assumption",
+      "label": "Assumption",
+      "description": "An analytical condition that must hold for the causal pathway but is not established by the strategy text.",
+      "color": "#f4f4f4",
+      "stroke": "#777777"
+    }
+  ],
+  "parameters": {
+    "overview_strand_id": "dis",
+    "fit_padding": 36,
+    "min_scale": 0.08,
+    "max_scale": 6,
+    "click_delay_ms": 350
+  },
+  "counts": {
+    "chapters": 6,
+    "outcomes": 24,
+    "actions": 77,
+    "strands": 24,
+    "nodes": 305,
+    "edges": 324
+  }
+}

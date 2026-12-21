@@ -1,0 +1,37 @@
+{
+  "count": 1235,
+  "volumes": 30,
+  "issues": 185,
+  "latest": "Volume 37, issue 8",
+  "articles": [
+    {
+      "title": "The fiscal legacy of U.S. defense spending across booms and downturns",
+      "authors": "Antonio Granese, Barbara Pistoresi, Francesco Salsano",
+      "volume": "37",
+      "issue": "8",
+      "year": "2026",
+      "pages": "1207-1225",
+      "url": "/observatory/dpe-index/?volume=37&issue=8&article=RePEc%3Ataf%3Adefpea%3Av%3A37%3Ay%3A2026%3Ai%3A8%3Ap%3A1207-1225"
+    },
+    {
+      "title": "Trading peace: peace agreements, trade liberalization and integration, and the resolution of interstate territorial conflicts",
+      "authors": "Sahar F. Yousef, Ian M. Sheldon",
+      "volume": "37",
+      "issue": "8",
+      "year": "2026",
+      "pages": "1226-1249",
+      "url": "/observatory/dpe-index/?volume=37&issue=8&article=RePEc%3Ataf%3Adefpea%3Av%3A37%3Ay%3A2026%3Ai%3A8%3Ap%3A1226-1249"
+    },
+    {
+      "title": "Military spending and growth: empirical evidence from a post-Keynesian model",
+      "authors": "Adem Yavuz Elveren, \u00dcnal T\u00f6ng\u00fcr, Ceyhun Elgin",
+      "volume": "37",
+      "issue": "8",
+      "year": "2026",
+      "pages": "1250-1270",
+      "url": "/observatory/dpe-index/?volume=37&issue=8&article=RePEc%3Ataf%3Adefpea%3Av%3A37%3Ay%3A2026%3Ai%3A8%3Ap%3A1250-1270"
+    }
+  ],
+  "sourceDate": "2026-12-11T09:04:49.038282+00:00",
+  "warnings": []
+}

@@ -1,0 +1,28 @@
+{
+  "count": 78,
+  "period": "2024/25",
+  "sourceDate": "2026-12-18T19:58:37.526127+00:00",
+  "warnings": [],
+  "start": "2026-12-11",
+  "end": "2026-12-18",
+  "movers": [
+    {
+      "name": "Capita PLC",
+      "change": 7.918,
+      "start": "2026-12-11",
+      "end": "2026-12-18"
+    },
+    {
+      "name": "Sopra Steria Group",
+      "change": 5.87,
+      "start": "2026-12-11",
+      "end": "2026-12-18"
+    },
+    {
+      "name": "QinetiQ Group PLC",
+      "change": -5.009,
+      "start": "2026-12-11",
+      "end": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "year": 2025,
+  "exports": [
+    {
+      "name": "United States",
+      "value": 13984
+    },
+    {
+      "name": "France",
+      "value": 3269
+    },
+    {
+      "name": "Israel",
+      "value": 2627
+    },
+    {
+      "name": "South Korea",
+      "value": 2021
+    },
+    {
+      "name": "Italy",
+      "value": 1927
+    }
+  ],
+  "imports": [
+    {
+      "name": "Saudi Arabia",
+      "value": 3043
+    },
+    {
+      "name": "India",
+      "value": 2864
+    },
+    {
+      "name": "Ukraine",
+      "value": 2264
+    },
+    {
+      "name": "Poland",
+      "value": 2171
+    },
+    {
+      "name": "Japan",
+      "value": 1715
+    }
+  ]
+}

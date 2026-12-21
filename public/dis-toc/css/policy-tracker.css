@@ -1,0 +1,408 @@
+/* Policy announcement tracker */
+.announcement-list {
+  display: grid;
+  gap: 1rem;
+}
+.announcement-card {
+  display: grid;
+  gap: 0.72rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--mod-muted-blue);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.announcement-card:target,
+.announcement-card:focus,
+.announcement-card.is-deep-linked {
+  border-color: var(--mod-dark-blue);
+  box-shadow: 0 0 0 4px #ffc845;
+  outline: 0;
+}
+.announcement-card {
+  scroll-margin-block: 2rem;
+}
+.announcement-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1.2rem;
+}
+.announcement-card h2 {
+  margin: 0;
+  color: var(--ink-strong);
+  font: 700 1.42rem/1.15 var(--font-heading);
+}
+.govuk-link {
+  flex: none;
+  color: #145e8c;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.announcement-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.status-badge,
+.content-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.22rem 0.56rem;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+.status-announced {
+  color: #664600;
+  background: #fff0c2;
+}
+.status-launched {
+  color: #174d28;
+  background: #d9f2df;
+}
+.status-in_delivery {
+  color: #164968;
+  background: #d8edf8;
+}
+.status-completed {
+  color: #45276c;
+  background: #eadffc;
+}
+.content-badge {
+  color: var(--ink);
+  background: #edf0f2;
+}
+.announcement-meta,
+.announcement-summary {
+  margin: 0;
+}
+.announcement-meta {
+  color: var(--ink-muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+.mapping-heading {
+  margin: 0.25rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.announcement-mappings {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.announcement-mappings li {
+  padding-left: 0.2rem;
+}
+.mapping-link {
+  color: #145e8c;
+  font-weight: 800;
+}
+.mapping-context {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+.tracker-empty {
+  padding: 3rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.55);
+}
+@media (max-width: 800px) {
+  .tracker-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .tracker-shell {
+    width: min(100% - 1rem, 1180px);
+  }
+  .tracker-filter-grid {
+    grid-template-columns: 1fr;
+  }
+  .tracker-search {
+    grid-column: auto;
+  }
+  .announcement-card-header {
+    display: grid;
+  }
+}
+
+/* MOD.UK-inspired service theme. This project does not use the protected MOD logo. */
+:root {
+  --mod-dark-purple: #532a45;
+  --mod-dark-grey: #323e48;
+  --mod-dark-blue: #13284c;
+  --mod-dark-yellow: #f6a800;
+  --mod-muted-grey: #7b98ac;
+  --mod-muted-blue: #4298cc;
+  --paper-soft: #f2f5f7;
+  --ink: #323e48;
+  --ink-strong: #13284c;
+  --ink-muted: #526777;
+  --border: #becdd6;
+  --border-strong: #7b98ac;
+  --shadow: none;
+  --radius: 0;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Arial, Helvetica, sans-serif;
+}
+
+body,
+.static-page {
+  color: #323e48;
+  background: #ffffff;
+}
+
+a,
+.top-links a,
+.govuk-link,
+.mapping-link,
+.docs-section a,
+.resource-card a {
+  color: #13284c;
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, 0.0625rem);
+  text-underline-offset: 0.16em;
+}
+
+a:visited {
+  color: #532a45;
+}
+a:hover {
+  color: #4298cc;
+  text-decoration-thickness: max(3px, 0.1875rem);
+}
+a:active {
+  color: #323e48;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid transparent;
+  color: #13284c;
+  background-color: #ffc845;
+  box-shadow:
+    0 -2px #ffc845,
+    0 4px #13284c;
+}
+
+.top-bar {
+  border: 0;
+  border-bottom: 4px solid #f6a800;
+  color: #ffffff;
+  background: #532a45;
+  box-shadow: none;
+}
+
+.brand-kicker,
+.top-bar .section-label {
+  color: #ffffff;
+}
+.brand-block strong {
+  color: #ffffff;
+}
+.top-links a,
+.top-links a:visited {
+  color: #ffffff;
+}
+.top-links a:hover {
+  color: #ffc845;
+}
+
+.sidebar-toggle,
+.map-button,
+.icon-button,
+.type-filter,
+.breadcrumb-button,
+.connected-button,
+.nested-button,
+.panel-clear,
+.strand-select,
+.search-row input,
+.tracker-filter-grid input,
+.tracker-filter-grid select {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sidebar-toggle {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: #532a45;
+}
+.sidebar-toggle:hover {
+  color: #13284c;
+  background: #ffc845;
+}
+.side-panel {
+  border-right: 1px solid #becdd6;
+  background: #f2f5f7;
+}
+.type-filter.is-active {
+  border-color: #532a45;
+  box-shadow: inset 4px 0 #532a45;
+  background: #ffffff;
+}
+
+.map-stage {
+  background-color: #f2f5f7;
+  background-image: radial-gradient(#becdd6 0.6px, transparent 0.6px);
+}
+.map-actions,
+.breadcrumbs,
+.info-panel {
+  border-radius: 0;
+  box-shadow: none;
+}
+.map-button:hover,
+.icon-button:hover,
+.panel-clear:hover,
+.breadcrumb-button:hover {
+  border-color: #4298cc;
+  background: #e8f3f9;
+}
+
+.static-page {
+  border-top: 10px solid #532a45;
+}
+.launch-shell,
+.docs-shell,
+.tracker-shell {
+  width: min(100% - 2rem, 1100px);
+}
+
+.tracker-shell {
+  padding-top: 0;
+}
+
+.docs-top-nav {
+  margin: 0 calc(50% - 50vw);
+  padding: 0.85rem max(1rem, calc((100vw - 1100px) / 2));
+  border-bottom: 4px solid #f6a800;
+  color: #ffffff;
+  background: #532a45;
+}
+.docs-top-nav a,
+.docs-top-nav a:visited {
+  border: 0;
+  padding: 0.2rem 0;
+  color: #ffffff;
+  background: transparent;
+  text-decoration: underline;
+}
+.docs-top-nav a:hover {
+  color: #ffc845;
+  background: transparent;
+}
+
+.launch-hero,
+.docs-header,
+.tracker-header {
+  border-bottom: 1px solid #becdd6;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+.launch-kicker,
+.resource-label {
+  color: #526777;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.launch-hero h1,
+.docs-header h1,
+.tracker-header h1 {
+  max-width: 18ch;
+  color: #13284c;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.primary-link,
+.secondary-link,
+.launch-actions a {
+  border-radius: 0;
+  font-weight: 700;
+}
+.primary-link,
+.primary-link:visited {
+  border-color: #00945f;
+  color: #ffffff;
+  background: #00945f;
+  box-shadow: 0 2px 0 #153e35;
+  text-decoration: none;
+}
+.primary-link:hover {
+  border-color: #153e35;
+  color: #ffffff;
+  background: #153e35;
+}
+.secondary-link {
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+
+.resource-card,
+.docs-section,
+.tracker-controls,
+.announcement-card {
+  border-radius: 0;
+  box-shadow: none;
+  background: #ffffff;
+}
+.resource-card {
+  border: 0;
+  border-top: 5px solid #532a45;
+  padding-inline: 0;
+}
+.docs-section {
+  border: 0;
+  border-top: 1px solid #becdd6;
+  padding-inline: 0;
+}
+.tracker-controls {
+  border: 1px solid #becdd6;
+  border-top: 5px solid #532a45;
+}
+.announcement-card {
+  border: 0;
+  border-top: 1px solid #becdd6;
+  border-left: 0;
+  padding-inline: 0;
+}
+
+.tracker-controls-title button {
+  border-radius: 0;
+  color: #13284c;
+  background: transparent;
+  text-decoration: underline;
+}
+.status-badge,
+.content-badge {
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  .top-bar {
+    min-height: 52px;
+    height: auto;
+  }
+  .brand-kicker {
+    display: none;
+  }
+  .docs-top-nav {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+}

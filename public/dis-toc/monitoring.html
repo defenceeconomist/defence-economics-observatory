@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>DIS action monitoring</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/monitoring.css" />
+    <script src="vendor/d3.min.js"></script>
+  </head>
+  <body class="static-page tracker-page monitoring-page site-navigation-page monitoring-section-page">
+    <main class="tracker-shell monitoring-shell">
+      <header class="site-header">
+        <div class="site-header-primary">
+          <a class="site-brand" href="index.html" aria-label="Defence Industrial Strategy Monitoring and Evaluation — Home">
+            <span>Defence Industrial Strategy</span>
+            <strong>Monitoring and Evaluation</strong>
+          </a>
+          <nav class="site-global-nav" aria-label="Primary navigation">
+            <a href="dashboard.html">ToC Dashboard</a>
+            <a href="reports/defence-industrial-strategy-theory-of-change-report.docx" download>ToC Report</a>
+            <a href="monitoring.html" aria-current="true">Monitoring</a>
+            <a href="evaluation.html">Evaluation</a>
+          <a href="/observatory/">Defence Economics Observatory</a></nav>
+        </div>
+        <nav class="site-section-nav" aria-label="Monitoring section navigation">
+          <div class="site-section-nav-inner">
+            <span class="site-section-label">Monitoring</span>
+            <div class="site-section-links">
+              <a href="monitoring.html" aria-current="page">Monitoring report</a>
+              <a href="implementation-measures.html">Implementation measures</a>
+              <a href="tracker.html">Policy tracker</a>
+              <a href="dip.html">DIP tracker</a>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <header id="monitoring-report-top" class="tracker-header report-hero">
+        <span class="launch-kicker report-kicker">Defence Industrial Strategy 2025</span>
+        <h1>Action monitoring</h1>
+        <p>Compare the published strategy baseline with implementation milestones and evidence of outcomes for every DIS action.</p>
+      </header>
+      <div class="monitoring-layout">
+        <nav class="monitoring-toc" aria-labelledby="monitoring-toc-heading">
+          <h2 id="monitoring-toc-heading"><a class="monitoring-toc-top" href="#monitoring-report-top">On this report</a></h2>
+          <ol>
+            <li><a href="#strategy-roadmap-heading">Roadmap</a></li>
+            <li><a href="#strategy-measures-heading">Measures of success</a></li>
+            <li><a href="#heading-chapter-3"><span>3</span> Engine for growth</a></li>
+            <li><a href="#heading-chapter-4"><span>4</span> UK-based businesses</a></li>
+            <li><a href="#heading-chapter-5"><span>5</span> Defence innovation</a></li>
+            <li><a href="#heading-chapter-6"><span>6</span> Industrial resilience</a></li>
+            <li><a href="#heading-chapter-7"><span>7</span> Defence procurement</a></li>
+            <li><a href="#heading-chapter-8"><span>8</span> New partnerships</a></li>
+          </ol>
+        </nav>
+        <div class="monitoring-report">
+      <aside class="report-guidance">
+        <strong>How to read this page</strong>
+        <span>The baseline reproduces the DIS action text. Published roadmap commitments and the implied monitoring framework describe intended delivery and analytical proxies; observed milestones, measures and observations are separate evidence of implementation and effects.</span>
+      </aside>
+      <section class="implementation-overview" aria-labelledby="implementation-heading">
+        <header class="implementation-header">
+          <div>
+            <span class="implementation-kicker">Published implementation framework</span>
+            <h2 id="implementation-heading">Roadmap and measures of success</h2>
+            <p>The strategy names 19 target milestones across 2025, 2026, 2028 and 2035, and sets 20 indicators for assessing progress to 2035.</p>
+          </div>
+          <a class="implementation-source" href="https://assets.publishing.service.gov.uk/media/68bea3fc223d92d088f01d69/Defence_Industrial_Strategy_2025_-_Making_Defence_an_Engine_for_Growth.pdf" target="_blank" rel="noopener noreferrer">Sections 2.2-2.3 · pp. 28-30</a>
+        </header>
+        <aside class="implementation-note">
+          These are the strategy's published indicators and target-year commitments. Where separate reviewed GOV.UK evidence verifies delivery, the roadmap shows the achieved date and links to the policy tracker. The source does not provide definitions, baselines or numeric targets for most indicators. It says performance will be reported in the yearly Modern Industrial Strategy update and overseen by the Defence Growth Board.
+        </aside>
+        <div class="implementation-grid">
+          <section class="implementation-panel" aria-labelledby="strategy-roadmap-heading">
+            <h3 id="strategy-roadmap-heading">Roadmap</h3>
+            <div class="implementation-roadmap-key" aria-label="Roadmap status key">
+              <span><i class="roadmap-key-marker is-evidenced" aria-hidden="true"></i>Delivery evidence linked</span>
+              <span><i class="roadmap-key-marker" aria-hidden="true"></i>Published target</span>
+            </div>
+            <div id="implementation-milestones" class="implementation-roadmap"></div>
+          </section>
+          <section class="implementation-panel implementation-measures-panel" aria-labelledby="strategy-measures-heading">
+            <header class="implementation-panel-header">
+              <div>
+                <h3 id="strategy-measures-heading">Measures of success</h3>
+                <p>Overall data status and the latest reviewed comparable observations. Launch baselines and source qualifications are available in the measure evidence cards.</p>
+              </div>
+              <a class="implementation-detail-link" href="implementation-measures.html">View detailed evidence</a>
+            </header>
+            <div id="implementation-status-summary" class="implementation-status-summary" aria-label="Implementation measure data status summary"></div>
+            <div class="implementation-indicator-table-wrap">
+              <table class="implementation-indicator-table">
+                <thead>
+                  <tr><th scope="col">Measure</th><th scope="col">Data status</th><th scope="col">Latest reviewed value</th></tr>
+                </thead>
+                <tbody id="implementation-measures-summary"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+      <div id="monitoring-status" class="tracker-status" role="status" aria-live="polite">Loading action monitoring data…</div>
+      <section id="monitoring-list" class="monitoring-list" aria-label="DIS actions"></section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="js/monitoring.js"></script>
+  </body>
+</html>

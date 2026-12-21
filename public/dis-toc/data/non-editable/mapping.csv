@@ -1,0 +1,108 @@
+id,record_type,label,parent_id,order,paragraph_id,chapter_id,outcome_id,action_id,strand_id,toc_node_id
+chapter-3,published_chapter,Making Defence an Engine for Growth,,0,3.2,chapter-3,,,,
+chapter-4,published_chapter,Backing UK Based Businesses,,1,4.2,chapter-4,,,,
+chapter-5,published_chapter,At the Leading Edge of Defence Innovation,,2,5.2,chapter-5,,,,
+chapter-6,published_chapter,A Resilient UK Industrial Base,,3,6.2,chapter-6,,,,
+chapter-7,published_chapter,Fixing Defence Procurement,,4,7.2,chapter-7,,,,
+chapter-8,published_chapter,Forging New Partnerships,,5,8.2,chapter-8,,,,
+outcome-3-2-1,published_outcome,Outcome: Supporting regions and our defence industry across the UK,chapter-3,0,3.2.1,chapter-3,outcome-3-2-1,,toc-outcome-3-2-1,toc-outcome-3-2-1:c0
+outcome-3-2-2,published_outcome,Outcome: Higher private investment and growth in the defence ecosystem,chapter-3,1,3.2.2,chapter-3,outcome-3-2-2,,toc-outcome-3-2-2,toc-outcome-3-2-2:c0
+outcome-3-2-3,published_outcome,"Outcome: Increased investment and support to resolving skills gaps and to developing high skilled, well-paid defence jobs",chapter-3,2,3.2.3,chapter-3,outcome-3-2-3,,toc-outcome-3-2-3,toc-outcome-3-2-3:c0
+outcome-4-2-1,published_outcome,"Outcome: Robust Offset Policy in place, subject to public consultation",chapter-4,3,4.2.1,chapter-4,outcome-4-2-1,,toc-outcome-4-2-1,toc-outcome-4-2-1:c0
+outcome-4-2-2,published_outcome,Outcome: Improved procurement framework focused on jobs and skills; technology and innovation; export potential; and UK supply chain development,chapter-4,4,4.2.2,chapter-4,outcome-4-2-2,,toc-outcome-4-2-2,toc-outcome-4-2-2:c0
+outcome-4-2-3,published_outcome,Outcome: Improved SME offer increases entry and access to investment,chapter-4,5,4.2.3,chapter-4,outcome-4-2-3,,toc-outcome-4-2-3,toc-outcome-4-2-3:c0
+outcome-4-2-4,published_outcome,Outcome: Easier for UK-based firms to do business with MOD,chapter-4,6,4.2.4,chapter-4,outcome-4-2-4,,toc-outcome-4-2-4,toc-outcome-4-2-4:c0
+outcome-4-2-5,published_outcome,Outcome: Improved Export Offer boosts growth and strategic benefit to the UK,chapter-4,7,4.2.5,chapter-4,outcome-4-2-5,,toc-outcome-4-2-5,toc-outcome-4-2-5:c0
+outcome-5-2-1,published_outcome,"Outcome: Ministry of Defence adopts a bold new approach to science, innovation and technology, and embeds these at the heart of defence",chapter-5,8,5.2.1,chapter-5,outcome-5-2-1,,toc-outcome-5-2-1,toc-outcome-5-2-1:c0
+outcome-5-2-2,published_outcome,Outcome: Increased UK technological advantage and ‘pull-through’ of technology into commercial viability (including clean technology and dual-use technology),chapter-5,9,5.2.2,chapter-5,outcome-5-2-2,,toc-outcome-5-2-2,toc-outcome-5-2-2:c0
+outcome-5-2-3,published_outcome,"Outcome: Defence’s science, innovation and technology ecosystem is modernised and improved, reflecting our ambition for the sector.",chapter-5,10,5.2.3,chapter-5,outcome-5-2-3,,toc-outcome-5-2-3,toc-outcome-5-2-3:c0
+outcome-5-2-4,published_outcome,Outcome: a streamlined regulatory environment enables innovation and capability delivery,chapter-5,11,5.2.4,chapter-5,outcome-5-2-4,,toc-outcome-5-2-4,toc-outcome-5-2-4:c0
+outcome-6-2-1,published_outcome,Outcome: The readiness and resilience of the UK defence industrial base is a priority for the Ministry of Defence and Industry,chapter-6,12,6.2.1,chapter-6,outcome-6-2-1,,toc-outcome-6-2-1,toc-outcome-6-2-1:c0
+outcome-6-2-2,published_outcome,Outcome: UK defence industry can adapt at pace and surge to meet any emerging threat,chapter-6,13,6.2.2,chapter-6,outcome-6-2-2,,toc-outcome-6-2-2,toc-outcome-6-2-2:c0
+outcome-6-2-3,published_outcome,"Outcome: defence industry is protected and resilient to malign activity, shocks and disruptions",chapter-6,14,6.2.3,chapter-6,outcome-6-2-3,,toc-outcome-6-2-3,toc-outcome-6-2-3:c0
+outcome-6-2-4,published_outcome,Outcome: long-term delivery of the nuclear deterrent is secured through strategic investment and the triple-lock,chapter-6,15,6.2.4,chapter-6,outcome-6-2-4,,toc-outcome-6-2-4,toc-outcome-6-2-4:c0
+outcome-6-2-5,published_outcome,Outcome: Barriers to productivity are removed across the Defence Nuclear Enterprise,chapter-6,16,6.2.5,chapter-6,outcome-6-2-5,,toc-outcome-6-2-5,toc-outcome-6-2-5:c0
+outcome-7-2-1,published_outcome,Outcome: clear government demand signal provides industry with long-term direction,chapter-7,17,7.2.1,chapter-7,outcome-7-2-1,,toc-outcome-7-2-1,toc-outcome-7-2-1:c0
+outcome-7-2-2,published_outcome,Outcome: effective Procurement Act implementation,chapter-7,18,7.2.2,chapter-7,outcome-7-2-2,,toc-outcome-7-2-2,toc-outcome-7-2-2:c0
+outcome-7-2-3,published_outcome,Outcome: Transformed acquisition system that is fit-for-purpose:,chapter-7,19,7.2.3,chapter-7,outcome-7-2-3,,toc-outcome-7-2-3,toc-outcome-7-2-3:c0
+outcome-7-2-4,published_outcome,"Outcome: A more competitive, productive and efficient defence sector",chapter-7,20,7.2.4,chapter-7,outcome-7-2-4,,toc-outcome-7-2-4,toc-outcome-7-2-4:c0
+outcome-8-2-1,published_outcome,"Outcome: Improved partnership between government and industry, with new industrial ventures in priority sub-sectors",chapter-8,21,8.2.1,chapter-8,outcome-8-2-1,,toc-outcome-8-2-1,toc-outcome-8-2-1:c0
+outcome-8-2-2,published_outcome,Outcome: improved partnership between government and wider sector,chapter-8,22,8.2.2,chapter-8,outcome-8-2-2,,toc-outcome-8-2-2,toc-outcome-8-2-2:c0
+outcome-8-2-3,published_outcome,Outcome: Strengthened collaboration with our closest allies,chapter-8,23,8.2.3,chapter-8,outcome-8-2-3,,toc-outcome-8-2-3,toc-outcome-8-2-3:c0
+action-3-2-1-1,published_action,Partnerships with regional and devolved leaders.,outcome-3-2-1,0,3.2.1.1,chapter-3,outcome-3-2-1,action-3-2-1-1,toc-outcome-3-2-1,toc-outcome-3-2-1:a0
+action-3-2-1-2,published_action,Defence Growth Deals.,outcome-3-2-1,1,3.2.1.2,chapter-3,outcome-3-2-1,action-3-2-1-2,toc-outcome-3-2-1,toc-outcome-3-2-1:a1
+action-3-2-2-1,published_action,A Defence Finance and Investment Strategy developed by early 2026.,outcome-3-2-2,2,3.2.2.1,chapter-3,outcome-3-2-2,action-3-2-2-1,toc-outcome-3-2-2,toc-outcome-3-2-2:a0
+action-3-2-2-2,published_action,The National Wealth Fund’s Statement of Strategic Priorities,outcome-3-2-2,3,3.2.2.2,chapter-3,outcome-3-2-2,action-3-2-2-2,toc-outcome-3-2-2,toc-outcome-3-2-2:a1
+action-3-2-2-3,published_action,British Business Bank Industrial Strategy Growth Capital,outcome-3-2-2,4,3.2.2.3,chapter-3,outcome-3-2-2,action-3-2-2-3,toc-outcome-3-2-2,toc-outcome-3-2-2:a2
+action-3-2-2-4,published_action,UK Export Finance (UKEF) offer enhanced.,outcome-3-2-2,5,3.2.2.4,chapter-3,outcome-3-2-2,action-3-2-2-4,toc-outcome-3-2-2,toc-outcome-3-2-2:a3
+action-3-2-2-5,published_action,The new Defence Office for Small Business Growth improves access to finance.,outcome-3-2-2,6,3.2.2.5,chapter-3,outcome-3-2-2,action-3-2-2-5,toc-outcome-3-2-2,toc-outcome-3-2-2:a4
+action-3-2-2-6,published_action,Increased inward investment from overseas companies that boosts the UK’s defence industrial capability and enhances the UK’s defence export portfolio.,outcome-3-2-2,7,3.2.2.6,chapter-3,outcome-3-2-2,action-3-2-2-6,toc-outcome-3-2-2,toc-outcome-3-2-2:a5
+action-3-2-3-1,published_action,Defence Technical Excellence Colleges to improve the quality and quantity of training.,outcome-3-2-3,8,3.2.3.1,chapter-3,outcome-3-2-3,action-3-2-3-1,toc-outcome-3-2-3,toc-outcome-3-2-3:a0
+action-3-2-3-2,published_action,Stronger entrance pipeline to defence careers,outcome-3-2-3,9,3.2.3.2,chapter-3,outcome-3-2-3,action-3-2-3-2,toc-outcome-3-2-3,toc-outcome-3-2-3:a1
+action-3-2-3-3,published_action,Improved mid-career access to defence jobs.,outcome-3-2-3,10,3.2.3.3,chapter-3,outcome-3-2-3,action-3-2-3-3,toc-outcome-3-2-3,toc-outcome-3-2-3:a2
+action-3-2-3-4,published_action,Flexible and relevant defence skills offer.,outcome-3-2-3,11,3.2.3.4,chapter-3,outcome-3-2-3,action-3-2-3-4,toc-outcome-3-2-3,toc-outcome-3-2-3:a3
+action-3-2-3-5,published_action,Supporting a national conversation on defence and security.,outcome-3-2-3,12,3.2.3.5,chapter-3,outcome-3-2-3,action-3-2-3-5,toc-outcome-3-2-3,toc-outcome-3-2-3:a4
+action-4-2-1-1,published_action,"UK offset regime launched, subject to full consultation, in the first half of 2026 to boost UK investment, growth and employment.",outcome-4-2-1,13,4.2.1.1,chapter-4,outcome-4-2-1,action-4-2-1-1,toc-outcome-4-2-1,toc-outcome-4-2-1:a0
+action-4-2-2-1,published_action,A social value model that works for defence:,outcome-4-2-2,14,4.2.2.1,chapter-4,outcome-4-2-2,action-4-2-2-1,toc-outcome-4-2-2,toc-outcome-4-2-2:a0
+action-4-2-2-2,published_action,Improve monitoring of defence sector competition and supply chain structures.,outcome-4-2-2,15,4.2.2.2,chapter-4,outcome-4-2-2,action-4-2-2-2,toc-outcome-4-2-2,toc-outcome-4-2-2:a1
+action-4-2-3-1,published_action,Defence Office for Small Business Growth.,outcome-4-2-3,16,4.2.3.1,chapter-4,outcome-4-2-3,action-4-2-3-1,toc-outcome-4-2-3,toc-outcome-4-2-3:a0
+action-4-2-3-2,published_action,A bold SME Action Plan and new Commercial Pathway.,outcome-4-2-3,17,4.2.3.2,chapter-4,outcome-4-2-3,action-4-2-3-2,toc-outcome-4-2-3,toc-outcome-4-2-3:a1
+action-4-2-3-3,published_action,SME spend targets set.,outcome-4-2-3,18,4.2.3.3,chapter-4,outcome-4-2-3,action-4-2-3-3,toc-outcome-4-2-3,toc-outcome-4-2-3:a2
+action-4-2-4-1,published_action,Reducing electricity costs.,outcome-4-2-4,19,4.2.4.1,chapter-4,outcome-4-2-4,action-4-2-4-1,toc-outcome-4-2-4,toc-outcome-4-2-4:a0
+action-4-2-4-2,published_action,Improved support to UK-based businesses drives better and more cost-effective results.,outcome-4-2-4,20,4.2.4.2,chapter-4,outcome-4-2-4,action-4-2-4-2,toc-outcome-4-2-4,toc-outcome-4-2-4:a1
+action-4-2-4-3,published_action,Expedited Planning Permission.,outcome-4-2-4,21,4.2.4.3,chapter-4,outcome-4-2-4,action-4-2-4-3,toc-outcome-4-2-4,toc-outcome-4-2-4:a2
+action-4-2-5-1,published_action,"Transformational new Office of Defence Exports supported by, for the first time, a bespoke Government-to-Government export offer.",outcome-4-2-5,22,4.2.5.1,chapter-4,outcome-4-2-5,action-4-2-5-1,toc-outcome-4-2-5,toc-outcome-4-2-5:a0
+action-4-2-5-2,published_action,Procure to export.,outcome-4-2-5,23,4.2.5.2,chapter-4,outcome-4-2-5,action-4-2-5-2,toc-outcome-4-2-5,toc-outcome-4-2-5:a1
+action-4-2-5-3,published_action,Adapted export licensing and strengthened enablers.,outcome-4-2-5,24,4.2.5.3,chapter-4,outcome-4-2-5,action-4-2-5-3,toc-outcome-4-2-5,toc-outcome-4-2-5:a2
+action-4-2-5-4,published_action,UK Export Finance bolsters the defence sector.,outcome-4-2-5,25,4.2.5.4,chapter-4,outcome-4-2-5,action-4-2-5-4,toc-outcome-4-2-5,toc-outcome-4-2-5:a3
+action-5-2-1-1,published_action,New UK Defence Innovation (UKDI) transforms defence’s innovation ecosystem.,outcome-5-2-1,26,5.2.1.1,chapter-5,outcome-5-2-1,action-5-2-1-1,toc-outcome-5-2-1,toc-outcome-5-2-1:a0
+action-5-2-2-1,published_action,UKDI will establish and maintain a defence innovation portfolio informed by clear prioritisation of effort.,outcome-5-2-2,27,5.2.2.1,chapter-5,outcome-5-2-2,action-5-2-2-1,toc-outcome-5-2-2,toc-outcome-5-2-2:a0
+action-5-2-2-2,published_action,UKDI will drive pace and agility of defence innovation.,outcome-5-2-2,28,5.2.2.2,chapter-5,outcome-5-2-2,action-5-2-2-2,toc-outcome-5-2-2,toc-outcome-5-2-2:a1
+action-5-2-2-3,published_action,Improved industry access to innovation funding and advice.,outcome-5-2-2,29,5.2.2.3,chapter-5,outcome-5-2-2,action-5-2-2-3,toc-outcome-5-2-2,toc-outcome-5-2-2:a2
+action-5-2-2-4,published_action,Mutually reinforcing the Modern Industrial Strategy approach to dual-use technology exploitation.,outcome-5-2-2,30,5.2.2.4,chapter-5,outcome-5-2-2,action-5-2-2-4,toc-outcome-5-2-2,toc-outcome-5-2-2:a3
+action-5-2-2-5,published_action,Using AI to secure battle-winning advantage.,outcome-5-2-2,31,5.2.2.5,chapter-5,outcome-5-2-2,action-5-2-2-5,toc-outcome-5-2-2,toc-outcome-5-2-2:a4
+action-5-2-2-6,published_action,Accelerating energy innovation and resilience.,outcome-5-2-2,32,5.2.2.6,chapter-5,outcome-5-2-2,action-5-2-2-6,toc-outcome-5-2-2,toc-outcome-5-2-2:a5
+action-5-2-2-7,published_action,Use of defence estate to meet energy demands.,outcome-5-2-2,33,5.2.2.7,chapter-5,outcome-5-2-2,action-5-2-2-7,toc-outcome-5-2-2,toc-outcome-5-2-2:a6
+action-5-2-3-1,published_action,"MOD is set up for success in science, innovation and technology.",outcome-5-2-3,34,5.2.3.1,chapter-5,outcome-5-2-3,action-5-2-3-1,toc-outcome-5-2-3,toc-outcome-5-2-3:a0
+action-5-2-3-2,published_action,Streamlined process of scaling innovative digital solutions.,outcome-5-2-3,35,5.2.3.2,chapter-5,outcome-5-2-3,action-5-2-3-2,toc-outcome-5-2-3,toc-outcome-5-2-3:a1
+action-5-2-3-3,published_action,Building AI capabilities and leveraging technology for delivery.,outcome-5-2-3,36,5.2.3.3,chapter-5,outcome-5-2-3,action-5-2-3-3,toc-outcome-5-2-3,toc-outcome-5-2-3:a2
+action-5-2-4-1,published_action,Targeted regulatory sprints in priority growth sub-sectors and emerging technologies.,outcome-5-2-4,37,5.2.4.1,chapter-5,outcome-5-2-4,action-5-2-4-1,toc-outcome-5-2-4,toc-outcome-5-2-4:a0
+action-5-2-4-2,published_action,Regulatory reform supports regional defence industrial strength.,outcome-5-2-4,38,5.2.4.2,chapter-5,outcome-5-2-4,action-5-2-4-2,toc-outcome-5-2-4,toc-outcome-5-2-4:a1
+action-5-2-4-3,published_action,Test and Evaluation (T&E) Transformation.,outcome-5-2-4,39,5.2.4.3,chapter-5,outcome-5-2-4,action-5-2-4-3,toc-outcome-5-2-4,toc-outcome-5-2-4:a2
+action-5-2-4-4,published_action,Improved access to T&E resources and exploitation of existing freedoms.,outcome-5-2-4,40,5.2.4.4,chapter-5,outcome-5-2-4,action-5-2-4-4,toc-outcome-5-2-4,toc-outcome-5-2-4:a3
+action-6-2-1-1,published_action,New organisational approach and a collaborative endeavour with industry.,outcome-6-2-1,41,6.2.1.1,chapter-6,outcome-6-2-1,action-6-2-1-1,toc-outcome-6-2-1,toc-outcome-6-2-1:a0
+action-6-2-2-1,published_action,Flexible capacity is maintained in key production lines.,outcome-6-2-2,42,6.2.2.1,chapter-6,outcome-6-2-2,action-6-2-2-1,toc-outcome-6-2-2,toc-outcome-6-2-2:a0
+action-6-2-2-2,published_action,"HMG must have, if needed, the means to prepare and respond as threats to the UK or its allies escalate, and, crucially, before crisis becomes war.",outcome-6-2-2,43,6.2.2.2,chapter-6,outcome-6-2-2,action-6-2-2-2,toc-outcome-6-2-2,toc-outcome-6-2-2:a1
+action-6-2-2-3,published_action,Scalability and resilience of production regularly assessed for all major procurements.,outcome-6-2-2,44,6.2.2.3,chapter-6,outcome-6-2-2,action-6-2-2-3,toc-outcome-6-2-2,toc-outcome-6-2-2:a2
+action-6-2-2-4,published_action,"Best practice on surge capacity and resilience is shared between the UK, allies and partners.",outcome-6-2-2,45,6.2.2.4,chapter-6,outcome-6-2-2,action-6-2-2-4,toc-outcome-6-2-2,toc-outcome-6-2-2:a3
+action-6-2-3-1,published_action,Strengthen supply chain data and enhance resilience.,outcome-6-2-3,46,6.2.3.1,chapter-6,outcome-6-2-3,action-6-2-3-1,toc-outcome-6-2-3,toc-outcome-6-2-3:a0
+action-6-2-3-2,published_action,Building Resilience of Critical Raw Materials for UK Defence.,outcome-6-2-3,47,6.2.3.2,chapter-6,outcome-6-2-3,action-6-2-3-2,toc-outcome-6-2-3,toc-outcome-6-2-3:a1
+action-6-2-3-3,published_action,Defence procurement.,outcome-6-2-3,48,6.2.3.3,chapter-6,outcome-6-2-3,action-6-2-3-3,toc-outcome-6-2-3,toc-outcome-6-2-3:a2
+action-6-2-3-4,published_action,Security and resilience risks to the defence industry operations are managed collaboratively.,outcome-6-2-3,49,6.2.3.4,chapter-6,outcome-6-2-3,action-6-2-3-4,toc-outcome-6-2-3,toc-outcome-6-2-3:a3
+action-6-2-3-5,published_action,Economic security in the defence sector assured.,outcome-6-2-3,50,6.2.3.5,chapter-6,outcome-6-2-3,action-6-2-3-5,toc-outcome-6-2-3,toc-outcome-6-2-3:a4
+action-6-2-4-1,published_action,‘Triple-lock’ on the nuclear deterrent guaranteed:,outcome-6-2-4,51,6.2.4.1,chapter-6,outcome-6-2-4,action-6-2-4-1,toc-outcome-6-2-4,toc-outcome-6-2-4:a0
+action-6-2-4-2,published_action,Strategic investment in capabilities and programmes.,outcome-6-2-4,52,6.2.4.2,chapter-6,outcome-6-2-4,action-6-2-4-2,toc-outcome-6-2-4,toc-outcome-6-2-4:a1
+action-6-2-4-3,published_action,The Defence Nuclear Enterprise continues to realise significant benefits for the wider UK economy.,outcome-6-2-4,53,6.2.4.3,chapter-6,outcome-6-2-4,action-6-2-4-3,toc-outcome-6-2-4,toc-outcome-6-2-4:a2
+action-6-2-5-1,published_action,Delivering the Plan for Barrow.,outcome-6-2-5,54,6.2.5.1,chapter-6,outcome-6-2-5,action-6-2-5-1,toc-outcome-6-2-5,toc-outcome-6-2-5:a0
+action-6-2-5-2,published_action,Aligning civil and defence nuclear activities and capabilities in areas where there are clear benefits.,outcome-6-2-5,55,6.2.5.2,chapter-6,outcome-6-2-5,action-6-2-5-2,toc-outcome-6-2-5,toc-outcome-6-2-5:a1
+action-6-2-5-3,published_action,Delivering the National Nuclear Strategic Plan for Skills.,outcome-6-2-5,56,6.2.5.3,chapter-6,outcome-6-2-5,action-6-2-5-3,toc-outcome-6-2-5,toc-outcome-6-2-5:a2
+action-6-2-5-4,published_action,Delivering regulatory reform and ensuring efficiency.,outcome-6-2-5,57,6.2.5.4,chapter-6,outcome-6-2-5,action-6-2-5-4,toc-outcome-6-2-5,toc-outcome-6-2-5:a3
+action-7-2-1-1,published_action,Improved signalling of defence requirements to industry.,outcome-7-2-1,58,7.2.1.1,chapter-7,outcome-7-2-1,action-7-2-1-1,toc-outcome-7-2-1,toc-outcome-7-2-1:a0
+action-7-2-1-2,published_action,Increasing early market engagement.,outcome-7-2-1,59,7.2.1.2,chapter-7,outcome-7-2-1,action-7-2-1-2,toc-outcome-7-2-1,toc-outcome-7-2-1:a1
+action-7-2-3-1,published_action,Portfolio driven delivery.,outcome-7-2-3,60,7.2.3.1,chapter-7,outcome-7-2-3,action-7-2-3-1,toc-outcome-7-2-3,toc-outcome-7-2-3:a0
+action-7-2-3-2,published_action,Balancing strategic factors.,outcome-7-2-3,61,7.2.3.2,chapter-7,outcome-7-2-3,action-7-2-3-2,toc-outcome-7-2-3,toc-outcome-7-2-3:a1
+action-7-2-3-3,published_action,Segmented Approach to Procurement.,outcome-7-2-3,62,7.2.3.3,chapter-7,outcome-7-2-3,action-7-2-3-3,toc-outcome-7-2-3,toc-outcome-7-2-3:a2
+action-7-2-3-4,published_action,Digitally enabled acquisition.,outcome-7-2-3,63,7.2.3.4,chapter-7,outcome-7-2-3,action-7-2-3-4,toc-outcome-7-2-3,toc-outcome-7-2-3:a3
+action-7-2-3-5,published_action,Accelerated commercial pathways.,outcome-7-2-3,64,7.2.3.5,chapter-7,outcome-7-2-3,action-7-2-3-5,toc-outcome-7-2-3,toc-outcome-7-2-3:a4
+action-7-2-3-6,published_action,Streamlining decision-making.,outcome-7-2-3,65,7.2.3.6,chapter-7,outcome-7-2-3,action-7-2-3-6,toc-outcome-7-2-3,toc-outcome-7-2-3:a5
+action-7-2-3-7,published_action,Enhanced approach to supply chain management.,outcome-7-2-3,66,7.2.3.7,chapter-7,outcome-7-2-3,action-7-2-3-7,toc-outcome-7-2-3,toc-outcome-7-2-3:a6
+action-7-2-4-1,published_action,Defence Contracting Reform.,outcome-7-2-4,67,7.2.4.1,chapter-7,outcome-7-2-4,action-7-2-4-1,toc-outcome-7-2-4,toc-outcome-7-2-4:a0
+action-8-2-1-1,published_action,A new government-industry partnership.,outcome-8-2-1,68,8.2.1.1,chapter-8,outcome-8-2-1,action-8-2-1-1,toc-outcome-8-2-1,toc-outcome-8-2-1:a0
+action-8-2-1-2,published_action,"More open, trusting collaboration between MOD and Industry.",outcome-8-2-1,69,8.2.1.2,chapter-8,outcome-8-2-1,action-8-2-1-2,toc-outcome-8-2-1,toc-outcome-8-2-1:a1
+action-8-2-1-3,published_action,New Strategic Partnerships.,outcome-8-2-1,70,8.2.1.3,chapter-8,outcome-8-2-1,action-8-2-1-3,toc-outcome-8-2-1,toc-outcome-8-2-1:a2
+action-8-2-2-1,published_action,Expanding our collaboration and information sharing with and within the wider defence sector.,outcome-8-2-2,71,8.2.2.1,chapter-8,outcome-8-2-2,action-8-2-2-1,toc-outcome-8-2-2,toc-outcome-8-2-2:a0
+action-8-2-3-1,published_action,A NATO First approach to industrial collaboration.,outcome-8-2-3,72,8.2.3.1,chapter-8,outcome-8-2-3,action-8-2-3-1,toc-outcome-8-2-3,toc-outcome-8-2-3:a0
+action-8-2-3-2,published_action,Maximise and expand industrial and technological collaboration with the USA.,outcome-8-2-3,73,8.2.3.2,chapter-8,outcome-8-2-3,action-8-2-3-2,toc-outcome-8-2-3,toc-outcome-8-2-3:a1
+action-8-2-3-3,published_action,Pursue our Security and Defence Partnership with the EU.,outcome-8-2-3,74,8.2.3.3,chapter-8,outcome-8-2-3,action-8-2-3-3,toc-outcome-8-2-3,toc-outcome-8-2-3:a2
+action-8-2-3-4,published_action,Strengthen and expand industrial partnerships with Ukraine.,outcome-8-2-3,75,8.2.3.4,chapter-8,outcome-8-2-3,action-8-2-3-4,toc-outcome-8-2-3,toc-outcome-8-2-3:a3
+action-8-2-3-5,published_action,"Maximising opportunities to co-research, co-develop, co-support, and co-produce with our closest allies to strengthen collective security.",outcome-8-2-3,76,8.2.3.5,chapter-8,outcome-8-2-3,action-8-2-3-5,toc-outcome-8-2-3,toc-outcome-8-2-3:a4
