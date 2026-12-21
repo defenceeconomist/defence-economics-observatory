@@ -6,14 +6,6 @@ export function suppliers(data) {
  const top = [...data.companies].sort((a,b)=>(b.spend_m ?? -1)-(a.spend_m ?? -1)).slice(0,50);
  return {count:data.companies.length, period:typeof data.spending_period === 'string' ? data.spending_period : null, sourceDate:date(data.generated_at), warnings:warnings(data.warnings), start:date(data.weekly_period?.start), end:date(data.weekly_period?.end), movers:top.filter(c=>typeof c.name==='string' && Number.isFinite(c.weekly_summary?.change_pct)).sort((a,b)=>Math.abs(b.weekly_summary.change_pct)-Math.abs(a.weekly_summary.change_pct)).slice(0,3).map(c=>({name:c.name,change:c.weekly_summary.change_pct,start:date(c.weekly_summary.price_start),end:date(c.weekly_summary.price_end)}))};
 }
-function stockmonitorUrl() {
- if (globalThis.OBSERVATORY_SERVICE_BASE_URL) {
-  return new URL('/stockmonitor/assets/dashboard.json',globalThis.OBSERVATORY_SERVICE_BASE_URL).href;
- }
- const host=location.hostname;
- const localHost=host==='localhost'||host==='127.0.0.1'||host==='luke-mac-mini.local'||host==='192.168.86.50';
- return localHost?'/stockmonitor/assets/dashboard.json':'https://defenceeconomist.github.io/stockmonitor/assets/dashboard.json';
-}
 function journalIssues(catalog) {
  return catalog.volumes.flatMap(v=>Array.isArray(v.issues)?v.issues.map(i=>({volume:String(v.number),issue:String(i.number)})):[])
   .filter(i=>/^\d+$/.test(i.volume) && /^\d+(?:-\d+)?$/.test(i.issue))
@@ -27,62 +19,70 @@ export function journal(catalog, source, articles = []) {
  const recent=articles.filter(a=>{
   if(typeof a?.handle!=='string' || !a.handle.trim() || typeof a.title!=='string' || !a.title.trim() || seen.has(a.handle))return false;
   seen.add(a.handle);return true;
- }).slice(0,3).map(a=>({title:a.title,authors:Array.isArray(a.authors)?a.authors.filter(n=>typeof n==='string'&&n.trim()).join(', '):null,volume:a.volume,issue:a.issue,year:a.year??null,pages:a.pages??null,url:'/dpe/?'+new URLSearchParams({volume:a.volume,issue:a.issue,article:a.handle})}));
- return {count:count(catalog.count),volumes:volumes.length,issues:volumes.every(v=>Array.isArray(v.issues)) ? volumes.reduce((s,v)=>s+v.issues.length,0) : null,latest:latest ? `Volume ${latest.volume}, issue ${latest.issue}` : null,articles:recent,sourceDate:date(source?.synced_at),warnings:[]};
+ }).slice(0,3).map(a=>({title:a.title,authors:Array.isArray(a.authors)?a.authors.filter(n=>typeof n==='string'&&n.trim()).join(', '):null,volume:a.volume,issue:a.issue,year:a.year??null,pages:a.pages??null,handle:a.handle,url:'/dpe/?'+new URLSearchParams({volume:a.volume,issue:a.issue,article:a.handle})}));
+ return {count:count(catalog.count),volumes:volumes.length,issues:volumes.every(v=>Array.isArray(v.issues)) ? volumes.reduce((s,v)=>s+v.issues.length,0) : null,latest:latest ? `Volume ${latest.volume}, issue ${latest.issue}` : null,articles:recent,sourceDate:date(source?.synced_at??source?.retrieved_at),warnings:[]};
 }
 export async function loadJournal(options) {
- const [catalog,source]=await Promise.all([readJson('/dpe/api/catalog',options),readJson('/dpe/api/source',options)]);
- let result=journal(catalog,source);
- const articles=[];
- for(const issue of journalIssues(catalog)){
-  const data=await readJson('/dpe/api/issue?'+new URLSearchParams({volume:issue.volume,number:issue.issue}),options);
-  if(!Array.isArray(data?.articles))throw new Error('Journal article format changed.');
-  articles.push(...data.articles.map(a=>({...a,volume:issue.volume,issue:issue.issue})));
-  result=journal(catalog,source,articles);
-  if(result.articles.length===3)break;
+ if(options?.fetcher) {
+  const [catalog,source]=await Promise.all([readJson('/dpe/api/catalog',options),readJson('/dpe/api/source',options)]);
+  let result=journal(catalog,source);const articles=[];
+  for(const issue of journalIssues(catalog)) {
+   const data=await readJson('/dpe/api/issue?'+new URLSearchParams({volume:issue.volume,number:issue.issue}),options);
+   if(!Array.isArray(data?.articles))throw new Error('Journal article format changed.');
+   articles.push(...data.articles.map(article=>({...article,volume:issue.volume,issue:issue.issue})));
+   result=journal(catalog,source,articles);if(result.articles.length===3)break;
+  }
+  return result;
  }
+ const {dpeRoot}=moduleUrls();
+ const rootUrl=new URL(dpeRoot,location.origin);
+ const configText=await readResponse(new URL('site-config.js',rootUrl).href,options,response=>response.text());
+ const match=configText.match(/export default\s+(\{[^;]+\})\s*;/);
+ if(!match)throw new Error('Journal data configuration is unavailable.');
+ const config=JSON.parse(match[1]);
+ const dataRoot=new URL(config.datasetBase,rootUrl);
+ const [catalog,source,manifest]=await Promise.all([
+  readJson(new URL('data/catalog.json',dataRoot),options),
+  readJson(new URL('data/source.json',dataRoot),options),
+  readJson(new URL('data/manifest.json',dataRoot),options),
+ ]);
+ let result=journal(catalog,source);const articles=[];
+ for(const issue of journalIssues(catalog)) {
+  const path=manifest.issues[`${issue.volume}:${issue.issue}`];if(!path)continue;
+  const data=await readJson(new URL(path,dataRoot),options);
+  if(!Array.isArray(data?.articles))throw new Error('Journal issue format changed.');
+  articles.push(...data.articles.map(article=>({...article,volume:issue.volume,issue:issue.issue})));
+  result=journal(catalog,source,articles);if(result.articles.length===3)break;
+ }
+ const dpePage=new URL(moduleUrls().dpePage,location.origin);
+ result.articles=result.articles.map(article=>({...article,url:new URL(`?${new URLSearchParams({volume:article.volume,issue:article.issue,article:article.handle})}`,dpePage).href}));
  return result;
 }
-function latestYear(years) {
- const year=Math.max(...years);
- if (!Number.isInteger(year)) throw new Error('Missing reference year.');
- return year;
+export function parliament(data) {
+ const members=Array.isArray(data?.commons?.members)?data.commons.members:[];
+ const questions=Number.isFinite(data?.questions?.total)?data.questions.total:null;
+ if(!members.length&&questions===null)throw new Error('Parliament snapshot format changed.');
+ const dates=[date(data?.commons?.fetchedAt),date(data?.questions?.fetchedAt)].filter(Boolean).sort();
+ return {members:members.length,questions,sourceDate:dates.at(-1)??null,warnings:[]};
 }
-function topFive(rows) {
- const ranked=rows.filter(row=>typeof row.name==='string' && row.name.trim() && Number.isFinite(row.value) && row.value>0)
-  .sort((a,b)=>b.value-a.value || a.name.localeCompare(b.name,'en-GB')).slice(0,5);
- if (!ranked.length) throw new Error('No qualifying observations.');
- return ranked;
+function moduleUrls() {
+ const host=location.hostname;
+ const localHost=host==='localhost'||host==='127.0.0.1'||host==='luke-mac-mini.local'||host==='192.168.86.50'||host.endsWith('.local')||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+ return localHost?{
+  suppliers:'/stockmonitor/assets/dashboard.json',supplierPage:'/stockmonitor/',dpeRoot:'/dpe/',dpePage:'/dpe/',
+  parliament:'/parliament-watch/snapshot.json',parliamentPage:'/parliament-watch/',
+ }:{
+  suppliers:'https://defenceeconomist.github.io/stockmonitor/assets/dashboard.json',supplierPage:'https://defenceeconomist.github.io/stockmonitor/',
+  dpeRoot:'https://defenceeconomist.github.io/dpeindex/',dpePage:'https://defenceeconomist.github.io/dpeindex/',
+  parliament:'https://raw.githubusercontent.com/defenceeconomist/parliament-watch/main/dist/snapshot.json',
+  parliamentPage:'https://github.com/defenceeconomist/parliament-watch/tree/main/dist',
+ };
 }
-export function militarySpending(data) {
- const year=latestYear(data.years);
- const index=data.years.indexOf(year);
- const rows=Object.values(data.countries).map(country=>{
-  const [value,flag]=country.series?.usd?.[index]??[];
-  return {name:country.name,value,flag};
- });
- return {year,rows:topFive(rows)};
+export function moduleLinks() {
+ const urls=moduleUrls();return {suppliers:urls.supplierPage,dpe:urls.dpePage,parliament:urls.parliamentPage};
 }
-export function armsTrade(response, year) {
- const data=response?.data;
- if (data?.year!==year || data.start!==year || !Array.isArray(data.nodes)) throw new Error('Missing annual arms trade network.');
- const exports=topFive(data.nodes.map(node=>({name:node.name,value:node.exports})));
- const imports=topFive(data.nodes.map(node=>({name:node.name,value:node.imports})));
- return {year,exports,imports};
-}
-export function conflictDeaths(data) {
- const year=latestYear(data.years);
- const rows=data.countries.map(country=>({name:country.name,value:country.annual.find(([observed])=>observed===year)?.[1]}));
- return {year,rows:topFive(rows)};
-}
-export function migrationFlows(data) {
- if (!Number.isInteger(data?.year) || data.basis!=='previous residence' || !Array.isArray(data.top)) throw new Error('Migration summary format changed.');
- const rows=data.top.filter(({origin,destination})=>typeof origin==='string' && origin.trim() &&
-  typeof destination==='string' && destination.trim() && origin!==destination)
-  .map(({origin,destination,value})=>({name:origin+' → '+destination,value}));
- return {year:data.year,rows:topFive(rows)};
-}
-// Public DIS CSVs are read independently of the upstream application's code.
+async function loadParliament(options) { return parliament(await readJson(moduleUrls().parliament,options)); }
+
 export function parseCsv(text, required = []) {
  const rows=[];let row=[],field='',quoted=false;
  text=text.replace(/^\uFEFF/,'');
@@ -260,13 +260,9 @@ export async function loadKnowledgeArticles(options) {
 }
 
 export const loaders = {
- statistics:loadDefenceStatistics,
- prices:async()=>prices(await readJson('/ons-defence-prices/data.json')),
- monitoring:loadMonitoring,
- suppliers:async options=>suppliers(await readJson(stockmonitorUrl(),options)),
+ suppliers:async options=>suppliers(await readJson(moduleUrls().suppliers,options)),
  journal:loadJournal,
- knowledge:loadKnowledgeArticles,
- evaluations:loadEvaluations,
+ parliament:loadParliament,
 };
 export async function refreshPanel(previous, loader, now = () => new Date().toISOString()) {
  try {return {data:await loader(),retrievedAt:now(),failed:false};} catch {return {...previous,failed:true};}

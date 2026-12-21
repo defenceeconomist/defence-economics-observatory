@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from release import WORKSPACE, assemble
+from release import assemble
 
 
 BASE = "/observatory"
@@ -60,16 +60,16 @@ def rewrite_feeds(root):
         path.write_text(json.dumps(visit(data), indent=2) + "\n")
 
 
-def publish(workspace, target):
+def publish(target):
     target = target.resolve()
     if target.exists() and not (target / ".observatory-release.json").is_file():
         raise ValueError(f"Refusing to replace a directory without its release marker: {target}")
 
     with tempfile.TemporaryDirectory(prefix="observatory-pages-") as scratch:
         release = Path(scratch) / "release"
-        assemble(workspace, release)
+        assemble(release)
         for path in release.rglob("*"):
-            if path.is_file() and path.suffix.lower() in {".html", ".js", ".css"}:
+            if path.is_file() and path.suffix.lower() in {".html", ".js", ".css"} and path.name != "adapters.js":
                 rewrite_file(path)
         rewrite_feeds(release)
         (release / ".nojekyll").touch()
@@ -88,9 +88,8 @@ def publish(workspace, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="output directory, usually public/")
-    parser.add_argument("--workspace", type=Path, default=WORKSPACE)
     args = parser.parse_args()
-    publish(args.workspace, args.output)
+    publish(args.output)
     print(f"Built {args.output.resolve()}")
 
 
