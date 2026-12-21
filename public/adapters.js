@@ -6,6 +6,14 @@ export function suppliers(data) {
  const top = [...data.companies].sort((a,b)=>(b.spend_m ?? -1)-(a.spend_m ?? -1)).slice(0,50);
  return {count:data.companies.length, period:typeof data.spending_period === 'string' ? data.spending_period : null, sourceDate:date(data.generated_at), warnings:warnings(data.warnings), start:date(data.weekly_period?.start), end:date(data.weekly_period?.end), movers:top.filter(c=>typeof c.name==='string' && Number.isFinite(c.weekly_summary?.change_pct)).sort((a,b)=>Math.abs(b.weekly_summary.change_pct)-Math.abs(a.weekly_summary.change_pct)).slice(0,3).map(c=>({name:c.name,change:c.weekly_summary.change_pct,start:date(c.weekly_summary.price_start),end:date(c.weekly_summary.price_end)}))};
 }
+function stockmonitorUrl() {
+ if (globalThis.OBSERVATORY_SERVICE_BASE_URL) {
+  return new URL('/observatory/supplier-monitor/assets/dashboard.json',globalThis.OBSERVATORY_SERVICE_BASE_URL).href;
+ }
+ const host=location.hostname;
+ const localHost=host==='localhost'||host==='127.0.0.1'||host==='luke-mac-mini.local'||host==='192.168.86.50';
+ return localHost?'/observatory/supplier-monitor/assets/dashboard.json':'https://defenceeconomist.github.io/stockmonitor/assets/dashboard.json';
+}
 function journalIssues(catalog) {
  return catalog.volumes.flatMap(v=>Array.isArray(v.issues)?v.issues.map(i=>({volume:String(v.number),issue:String(i.number)})):[])
   .filter(i=>/^\d+$/.test(i.volume) && /^\d+(?:-\d+)?$/.test(i.issue))
@@ -255,7 +263,7 @@ export const loaders = {
  statistics:loadDefenceStatistics,
  prices:async()=>prices(await readJson('/ons-defence-prices/data.json')),
  monitoring:loadMonitoring,
- suppliers:async()=>suppliers(await readJson('/observatory/supplier-monitor/assets/dashboard.json')),
+ suppliers:async options=>suppliers(await readJson(stockmonitorUrl(),options)),
  journal:loadJournal,
  knowledge:loadKnowledgeArticles,
  evaluations:loadEvaluations,

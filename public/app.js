@@ -1,5 +1,5 @@
-import {catalogue,categories,filterCatalogue} from './catalogue.js?v=20261221-1';
-import {loaders,refreshAtlas,refreshPanel} from './feeds.js?v=20261221-1';
+import {catalogue,categories,filterCatalogue} from './catalogue.js?v=20261221-2';
+import {loaders,refreshAtlas,refreshPanel} from './feeds.js?v=20261221-2';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=value=>value==null?'Unavailable':value.toLocaleString('en-GB');
