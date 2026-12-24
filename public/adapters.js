@@ -281,16 +281,63 @@ export async function refreshPanel(previous, loader, now = () => new Date().toIS
  try {return {data:await loader(),retrievedAt:now(),failed:false};} catch {return {...previous,failed:true};}
 }
 
+function latestYear(years) {
+ const year=Math.max(...years);
+ if (!Number.isInteger(year)) throw new Error('Missing reference year.');
+ return year;
+}
+function topFive(rows) {
+ const ranked=rows.filter(row=>typeof row.name==='string' && row.name.trim() && Number.isFinite(row.value) && row.value>0)
+  .sort((a,b)=>b.value-a.value || a.name.localeCompare(b.name,'en-GB')).slice(0,5);
+ if (!ranked.length) throw new Error('No qualifying observations.');
+ return ranked;
+}
+export function militarySpending(data) {
+ const year=latestYear(data.years);
+ const index=data.years.indexOf(year);
+ const rows=Object.values(data.countries).map(country=>{
+  const [value,flag]=country.series?.usd?.[index]??[];
+  return {name:country.name,value,flag};
+ });
+ return {year,rows:topFive(rows)};
+}
+export function armsTrade(response, year) {
+ const data=response?.data;
+ if (data?.year!==year || data.start!==year || !Array.isArray(data.nodes)) throw new Error('Missing annual arms trade network.');
+ const exports=topFive(data.nodes.map(node=>({name:node.name,value:node.exports})));
+ const imports=topFive(data.nodes.map(node=>({name:node.name,value:node.imports})));
+ return {year,exports,imports};
+}
+export function conflictDeaths(data) {
+ const year=latestYear(data.years);
+ const rows=data.countries.map(country=>({name:country.name,value:country.annual.find(([observed])=>observed===year)?.[1]}));
+ return {year,rows:topFive(rows)};
+}
+export function migrationFlows(data) {
+ if (!Number.isInteger(data?.year) || data.basis!=='previous residence' || !Array.isArray(data.top)) throw new Error('Migration summary format changed.');
+ const rows=data.top.filter(({origin,destination})=>typeof origin==='string' && origin.trim() &&
+  typeof destination==='string' && destination.trim() && origin!==destination)
+  .map(({origin,destination,value})=>({name:origin+' → '+destination,value}));
+ return {year:data.year,rows:topFive(rows)};
+}
+
 const atlasLoaders = {
- spending:async options=>militarySpending(await readJson('/defence-atlas/spending/data/sipri.json',options)),
+ spending:async options=>militarySpending(await readJson('/atlas-spending/data/sipri.json',options)),
  arms:async options=>{
-  const base='/defence-atlas/arms-trade/api/';
-  const {data}=await readJson(base+'meta',options);
-  const year=latestYear([data?.max_year]);
-  return armsTrade(await readJson(base+'network/snapshot?'+new URLSearchParams({year,window:1}),options),year);
+  const [series,world]=await Promise.all([
+   readJson('/atlas-arms-trade/data/transfers.json',options),
+   readJson('/atlas-arms-trade/data/world.json',options)
+  ]);
+  const year=latestYear(Object.keys(series).map(Number));
+  const nodes=new Map(world.features.map(({properties:{id,name}})=>[id,{name,exports:0,imports:0}]));
+  for(const [from,to,tiv] of series[year]){
+   nodes.get(from).exports+=tiv;
+   nodes.get(to).imports+=tiv;
+  }
+  return armsTrade({data:{year,start:year,nodes:[...nodes.values()]}},year);
  },
- conflict:async options=>conflictDeaths(await readJson('/defence-atlas/conflict/data/fatalities.json',options)),
- migration:async options=>migrationFlows(await readJson('/defence-atlas/migration/country-flow-summary.json',options)),
+ conflict:async options=>conflictDeaths(await readJson('/atlas-conflict/data/fatalities.json',options)),
+ migration:async options=>migrationFlows(await readJson('/atlas-migration/country-flow-summary.json',options)),
 };
 export async function refreshAtlas(previous = {}, options, now) {
  const entries=await Promise.all(Object.entries(atlasLoaders).map(async([key,load])=>

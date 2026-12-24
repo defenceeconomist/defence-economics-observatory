@@ -11,6 +11,10 @@ REPO = Path(__file__).resolve().parents[1]
 RELEASE_FILES = ("index.html", "styles.css", "app.js", "adapters.js", "prices.js", "favicon.svg")
 
 
+ATLAS_PATHS = ("/atlas/", "/atlas-spending/", "/atlas-arms-trade/", "/atlas-deployment/",
+               "/atlas-conflict/", "/atlas-terrorism/", "/atlas-migration/")
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -48,6 +52,8 @@ def validate(root):
             path = unquote(urlsplit(urljoin(location, link)).path)
             if path.startswith("../") or path == "/":
                 continue
+            if link == "../atlas/" or path in ATLAS_PATHS:  # Sibling Pages projects on both hosts
+                continue
             require_file(root, path)
 
 
@@ -58,6 +64,17 @@ def assemble(output):
     output.mkdir(parents=True)
     for name in RELEASE_FILES:
         shutil.copyfile(REPO / "site" / name, output / name)
+    # Bookmarks from the earlier release used /observatory/atlas/<map>/.
+    for target in ATLAS_PATHS:
+        slug = target.removeprefix("/atlas-").strip("/") if target != "/atlas/" else ""
+        folder = output / "atlas" / slug
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Defence Atlas</title>\n'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>\n'
+            f'<noscript><meta http-equiv="refresh" content="0;url={target}"></noscript>\n'
+            f'</head><body><a href="{target}">Continue to Defence Atlas</a></body></html>\n'
+        )
     validate(output)
 
 

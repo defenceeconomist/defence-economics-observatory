@@ -28,3 +28,7 @@ Commit and push the generated release to `main`. GitHub Actions publishes `publi
 ## Updating the page
 
 Edit `site/index.html`, `site/app.js`, `site/adapters.js` or `site/styles.css`. The module URL map in `site/adapters.js` selects GitHub-hosted JSON for public deployments and the Mac mini portal route for local hosts. The static release contains only the homepage and its application assets.
+
+## Defence Atlas
+
+The header links to the sibling [Defence Atlas](https://defenceeconomist.github.io/atlas/) with `../atlas/` on both hosts. Old `/observatory/atlas/` map bookmarks redirect to independent `/atlas-*/` Pages projects. The map adapters use their published JSON on the same host.

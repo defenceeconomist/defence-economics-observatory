@@ -1,8 +1,13 @@
 export const categories = ['Markets and costs', 'Arms trade and equipment', 'Evidence and evaluation', 'Models and methods'];
 const entry = (id, title, category, group, type, description, url, tags, links = []) => ({id,title,category:categories[category],group,type,description,url,tags,links});
 export const catalogue = [
-entry('defence-atlas','Defence Atlas',1,'tools','Map collection','Explore five interactive maps covering defence spending, international arms transfers, organised violence, migration flows and UK defence industry.','/defence-atlas/',['geography','maps'],[
- {title:'Arms trade',url:'/defence-atlas/arms-trade/'}
+entry('defence-atlas','Defence Atlas',1,'tools','Map collection','Explore six interactive maps covering defence spending, international arms transfers, organised violence, migration flows, terrorist events and UN deployment.','/atlas/',['geography','maps'],[
+ {title:'Defence spending',url:'/atlas-spending/'},
+ {title:'Arms trade',url:'/atlas-arms-trade/'},
+ {title:'UN deployment',url:'/atlas-deployment/'},
+ {title:'Conflict',url:'/atlas-conflict/'},
+ {title:'Terrorist events',url:'/atlas-terrorism/'},
+ {title:'Migration flows',url:'/atlas-migration/'}
 ]),
 entry('defence-statistics','UK Defence Statistics',2,'tools','Dashboard','Browse recent trends and full reviewed histories for MOD personnel, expenditure, exports, health and safety, estate, housing and surveys.','/defence-statistics/',['MOD','official statistics','time series','personnel','expenditure','exports','health','housing']),
 entry('suppliers','MOD Supplier Monitor',0,'tools','Dashboard','Connect MOD supplier payments with share-price performance, portfolio comparisons and company news.','/stockmonitor/',['stocks','procurement','markets','payments','contracts'],[
@@ -10,7 +15,7 @@ entry('suppliers','MOD Supplier Monitor',0,'tools','Dashboard','Connect MOD supp
  {title:'Read Smith’s chapter on contracts',url:'/researchlibrary/books/defence-acquisition-procurement-smith/read/defence-acquisition-procurement-smith:ch05-chapter-5-contracts-how-to-buy-the-weapons'}
 ]),
 entry('prices','Defence Supplier Prices',0,'tools','Dashboard','Compare UK equipment and labour costs with international partners and rivals, including sterling exposure and source downloads.','/ons-defence-prices/',['inflation','labour','costs','international'],[{title:'Open price explorer',url:'/ons-defence-prices/explorer.html'}]),
-entry('arms','Arms Trade',1,'tools','Map explorer','Explore international transfers of major conventional arms, trading networks and a curated research bibliography.','/defence-atlas/arms-trade/',['Arms Atlas','SIPRI','exports','imports','trade','networks']),
+entry('arms','Arms Trade',1,'tools','Map explorer','Explore international transfers of major conventional arms by supplier and recipient.','/atlas-arms-trade/',['Arms Atlas','SIPRI','exports','imports','trade','networks']),
 entry('military-balance','Military Equipment Inventory',1,'tools','Explorer','Browse Military Balance 2026 equipment by type or inventory observation, inspect Military Periscope and supplementary evidence, and export the inventory table.','/knowledgegraph/',['global','inventory','knowledge graph','builders','service years','Military Balance','Military Periscope']),
 entry('dpe','Defence and Peace Economics',2,'research','Article index','Browse the journal by volume and issue, read abstracts and discover research by topic.','/dpe/',['journal','bibliography','articles','peace']),
 entry('evaluation','Evaluation Database',2,'research','Database','Find defence evaluations and audits, including methods, findings, transferable lessons and original evidence.','/evaluation-database/',['audit','NATO','impact','evidence']),

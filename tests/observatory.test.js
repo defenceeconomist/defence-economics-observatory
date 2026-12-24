@@ -46,10 +46,10 @@ test('Atlas caps each ranking at the five highest qualifying observations', () =
 });
 test('Atlas refresh keeps successful modules and identifies a stale ranking independently',async()=>{
  const payloads={
-  '/defence-atlas/spending/data/sipri.json':{years:[2025],countries:{a:{name:'A',series:{usd:[[6]]}}}},
-  '/defence-atlas/arms-trade/api/meta':{data:{max_year:2025}},
-  '/defence-atlas/arms-trade/api/network/snapshot?year=2025&window=1':{data:{year:2025,start:2025,nodes:[{name:'A',imports:3,exports:5}]}},
-  '/defence-atlas/migration/country-flow-summary.json':{year:2023,basis:'previous residence',top:[{origin:'A',destination:'B',value:3}]},
+  '/atlas-spending/data/sipri.json':{years:[2025],countries:{a:{name:'A',series:{usd:[[6]]}}}},
+  '/atlas-arms-trade/data/transfers.json':{2025:[['A','B',5],['B','A',3]]},
+  '/atlas-arms-trade/data/world.json':{features:[{properties:{id:'A',name:'A'}},{properties:{id:'B',name:'B'}}]},
+  '/atlas-migration/country-flow-summary.json':{year:2023,basis:'previous residence',top:[{origin:'A',destination:'B',value:3}]},
  };
  const conflict={data:{year:2024,rows:[{name:'C',value:4}]},retrievedAt:'old',failed:false};
  const states=await refreshAtlas({conflict},{fetcher:async url=>({ok:Object.hasOwn(payloads,url),status:503,json:async()=>payloads[url]})},()=> 'now');
@@ -77,9 +77,9 @@ test('search combines terms and category, supports tags and empty results',()=>{
  assert.equal(filterCatalogue(catalogue,'defence economics research library',categories[2])[0]?.url,'/researchlibrary/collections/defence-economics');
  assert.equal(filterCatalogue(catalogue,'parliament briefing',categories[2])[0]?.url,'/parliament-watch/');
  const atlas=catalogue.find(item=>item.id==='defence-atlas');
- assert.equal(atlas.url,'/defence-atlas/');
+ assert.equal(atlas.url,'/atlas/');
  assert.deepEqual(filterCatalogue(catalogue, 'Field Atlas'), []);
- assert.deepEqual(atlas.links.map(link=>link.url),['/defence-atlas/arms-trade/']);
+ assert.deepEqual(atlas.links.map(link=>link.url),['/atlas-spending/','/atlas-arms-trade/','/atlas-deployment/','/atlas-conflict/','/atlas-terrorism/','/atlas-migration/']);
  const catalogueUrls=new Set(catalogue.flatMap(item=>[item.url,...item.links.map(link=>link.url)]));
  for(const url of [
   '/defence-atlas/spending/','/defence-atlas/conflict/','/defence-atlas/migration/','/defence-atlas/uk-industry/',

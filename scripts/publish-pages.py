@@ -14,7 +14,7 @@ BASE = "/observatory"
 ROUTES = {
     "feeds": "feeds", "parliament-watch": "parliament-watch",
     "supplier-monitor": "supplier-monitor", "stockmonitor": "supplier-monitor",
-    "dis-toc": "dis-toc", "atlas": "atlas", "dpe-index": "dpe-index",
+    "dis-toc": "dis-toc", "dpe-index": "dpe-index",
     "dpe": "dpe-index",
 }
 
@@ -25,7 +25,7 @@ def prefix(value):
     if value.startswith(BASE + "/"):
         return value
     if value == "/defence-atlas/":
-        return BASE + "/atlas/"
+        return "/atlas/"
     for route, target in ROUTES.items():
         if value == f"/{route}/" or value.startswith(f"/{route}/"):
             return f"{BASE}/{target}/" + value[len(f"/{route}/"):]
@@ -38,7 +38,7 @@ def rewrite_file(path):
         for quote in ('"', "'", "`"):
             text = text.replace(f"{quote}/{route}/", f"{quote}{BASE}/{target}/")
     for quote in ('"', "'", "`"):
-        text = text.replace(f"{quote}/defence-atlas/{quote}", f"{quote}{BASE}/atlas/{quote}")
+        text = text.replace(f"{quote}/defence-atlas/{quote}", f"{quote}/atlas/{quote}")
     text = text.replace('href="/"', f'href="{BASE}/"')
     text = text.replace("href='/'", f"href='{BASE}/'")
     path.write_text(text)
