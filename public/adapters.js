@@ -69,9 +69,11 @@ function moduleUrls() {
  const host=location.hostname;
  const localHost=host==='localhost'||host==='127.0.0.1'||host==='luke-mac-mini.local'||host==='192.168.86.50'||host.endsWith('.local')||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
  return localHost?{
+  pricesPage:'/ons-defence-prices/',
   suppliers:'/stockmonitor/assets/dashboard.json',supplierPage:'/stockmonitor/',dpeRoot:'/dpe/',dpePage:'/dpe/',
   parliament:'/parliament-watch/snapshot.json',parliamentPage:'/parliament-watch/',
  }:{
+  pricesPage:'https://defenceeconomist.github.io/defence-supplier-prices/',
   suppliers:'https://defenceeconomist.github.io/stockmonitor/assets/dashboard.json',supplierPage:'https://defenceeconomist.github.io/stockmonitor/',
   dpeRoot:'https://defenceeconomist.github.io/dpeindex/',dpePage:'https://defenceeconomist.github.io/dpeindex/',
   parliament:'https://raw.githubusercontent.com/defenceeconomist/parliament-watch/main/dist/snapshot.json',
@@ -79,7 +81,7 @@ function moduleUrls() {
  };
 }
 export function moduleLinks() {
- const urls=moduleUrls();return {suppliers:urls.supplierPage,dpe:urls.dpePage,parliament:urls.parliamentPage};
+ const urls=moduleUrls();return {suppliers:urls.supplierPage,dpe:urls.dpePage,parliament:urls.parliamentPage,prices:urls.pricesPage,explorer:urls.pricesPage+'explorer.html'};
 }
 async function loadParliament(options) { return parliament(await readJson(moduleUrls().parliament,options)); }
 
@@ -259,7 +261,18 @@ export async function loadKnowledgeArticles(options) {
  return knowledgeArticles(await readJson('/knowledgebase/data/latest-articles.json',options));
 }
 
+export function priceSummary(data) {
+ const sourceDate=date(data?.snapshot), expectedAfter=date(data?.expectedAfter);
+ if(!Array.isArray(data?.series)||!sourceDate)throw new Error('Missing price snapshot.');
+ const quarter=data.quarters?.at(-1);
+ if(!/^\d{4}Q[1-4]$/.test(quarter))throw new Error('Invalid chart quarter.');
+ const indices=data.series.filter(s=>s.measure==='Equipment output' && s.latest_chart_quarter===quarter && Number.isFinite(s.values?.at(-1)))
+  .map(s=>({category:s.category, value:s.values.at(-1)}));
+ if(!indices.length)throw new Error('No quarterly equipment data.');
+ return {sourceDate,expectedAfter,count:data.series.length,quarter,indices};
+}
 export const loaders = {
+ prices:async options=>priceSummary(await readJson(moduleUrls().pricesPage+'data.json',options)),
  suppliers:async options=>suppliers(await readJson(moduleUrls().suppliers,options)),
  journal:loadJournal,
  parliament:loadParliament,

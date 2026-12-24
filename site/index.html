@@ -5,19 +5,28 @@
 <meta name="description" content="A small collection of defence economics data and tools.">
 <meta name="theme-color" content="#122b3b"><title>Defence Economics Observatory</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=20261221-3">
-<script type="module" src="./app.js?v=20261221-3"></script>
+<link rel="stylesheet" href="./styles.css?v=20261224-1">
+<script type="module" src="./app.js?v=20261224-1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><a class="home-link" href="../">← Home</a><span class="brand">Defence Economics<small>OBSERVATORY</small></span></header>
 <main id="main">
-<section class="hero"><div><p class="eyebrow">THREE LIVE MODULES</p><h1>Defence economics,<br>in view.</h1><p class="intro">A focused collection of market data, journal research and parliamentary scrutiny.</p></div></section>
+<section class="hero"><div><p class="eyebrow">FOUR DATA MODULES</p><h1>Defence economics,<br>in view.</h1><p class="intro">Track market movements and supplier costs, browse journal research and follow parliamentary scrutiny.</p></div></section>
 <section id="modules" class="resource-section" aria-labelledby="modules-title">
  <div class="section-head"><div><p class="eyebrow">MODULES</p><h2 id="modules-title">Explore the Observatory</h2></div><button id="refresh" class="quiet" type="button">Refresh data</button></div>
  <div class="summary-grid">
   <article class="summary" id="panel-suppliers" aria-labelledby="title-suppliers"><div class="panel-heading"><span class="panel-label">MARKETS</span><span class="state" id="state-suppliers" role="status">Loading</span></div><h3 id="title-suppliers">Stock Price Monitor</h3><div class="panel-content" id="content-suppliers"><p class="placeholder">Loading module JSON…</p></div><a class="panel-link" id="link-suppliers" href="https://defenceeconomist.github.io/stockmonitor/">Open Stock Price Monitor</a></article>
   <article class="summary" id="panel-journal" aria-labelledby="title-journal"><div class="panel-heading"><span class="panel-label">RESEARCH</span><span class="state" id="state-journal" role="status">Loading</span></div><h3 id="title-journal">Defence and Peace Economics</h3><div class="panel-content" id="content-journal"><p class="placeholder">Loading module JSON…</p></div><a class="panel-link" id="link-journal" href="https://defenceeconomist.github.io/dpeindex/">Open journal index</a></article>
+  <article class="summary" id="panel-prices" aria-labelledby="title-prices">
+   <div class="panel-heading"><span class="panel-label">SUPPLIER COSTS</span><span class="state" id="state-prices" role="status">Loading</span></div>
+   <h3 id="title-prices">Defence Supplier Prices</h3>
+   <div class="panel-content" id="content-prices"><p class="placeholder">Loading price indices…</p></div>
+   <div class="price-links">
+    <a class="panel-link" id="link-prices" href="https://defenceeconomist.github.io/defence-supplier-prices/">Browse charts</a>
+    <a class="panel-link" id="link-explorer" href="https://defenceeconomist.github.io/defence-supplier-prices/explorer.html">Open price explorer</a>
+   </div>
+  </article>
   <article class="summary" id="panel-parliament" aria-labelledby="title-parliament"><div class="panel-heading"><span class="panel-label">PARLIAMENT</span><span class="state" id="state-parliament" role="status">Loading</span></div><h3 id="title-parliament">Parliament Watch</h3><div class="panel-content" id="content-parliament"><p class="placeholder">Loading module JSON…</p></div><a class="panel-link" id="link-parliament" href="https://github.com/defenceeconomist/parliament-watch/tree/main/dist">Open Parliament Watch</a></article>
  </div>
 </section>

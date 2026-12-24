@@ -8,7 +8,7 @@ import shutil
 from urllib.parse import unquote, urljoin, urlsplit
 
 REPO = Path(__file__).resolve().parents[1]
-RELEASE_FILES = ("index.html", "styles.css", "app.js", "adapters.js", "favicon.svg")
+RELEASE_FILES = ("index.html", "styles.css", "app.js", "adapters.js", "prices.js", "favicon.svg")
 
 
 class Links(HTMLParser):
