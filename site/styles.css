@@ -4,3 +4,23 @@
 .panel-content{flex:1;min-height:0}
 .price-links{display:flex;gap:8px 24px;flex-wrap:wrap}
 .price-update{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+#panel-macro{grid-column:1/-1;font-variant-numeric:tabular-nums}
+.macro-head,.macro-map,.macro-legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.macro-head{margin:9px 0 15px}
+.macro-head h3{margin:0}
+.macro-head label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem;min-width:0}
+.macro-head select{font:inherit;min-width:0;max-width:230px;background:white;padding:7px;color:#162f40;border:1px solid #bdcbd1;border-radius:5px}
+.macro-body{display:grid;grid-template-columns:1.5fr 1.55fr 1fr;align-items:stretch;gap:25px}
+.macro-body h4{margin:0 0 10px;font-size:.94rem;font-weight:600}
+.macro-map{align-content:center;background:#edf4f6;border:1px solid var(--line);border-radius:6px;color:#365365;font-size:.68rem;padding:9px;gap:6px}
+.macro-map img{display:block;width:100%;height:auto}
+.macro-legend{gap:5px}
+.macro-legend i{width:58px;height:8px;border-radius:2px;background:linear-gradient(90deg,#c7e7e4,#88cec8,#46aba9,#157f89,#10556d,#102e4b)}
+.macro-values{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.macro-fact,.macro-quotes>div{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0 8px;color:var(--muted);font-size:.8rem;gap:4px}
+.macro-body strong{color:#16354a;font-size:1.18rem;font-weight:600;letter-spacing:-.02em}
+.macro-body small,.macro-note,.macro-gap{font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:normal}
+.macro-note{margin:12px 0 0}
+#panel-macro .timestamp{margin-top:5px}
+@media(max-width:900px){.macro-body{grid-template-columns:1fr 1.1fr;gap:16px}.macro-quotes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.macro-quotes h4{grid-column:1/-1}}
+@media(max-width:650px){.macro-body{grid-template-columns:1fr}.macro-head label{width:100%;justify-content:space-between}.macro-body strong{font-size:1.08rem}.macro-map img{max-height:165px}.macro-values{gap:0 10px}}

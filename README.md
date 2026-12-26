@@ -4,13 +4,17 @@ The Defence Economics Observatory brings defence economics tools, data and resea
 
 The home page combines a tool and research catalogue with published summary feeds. Each linked resource keeps its own data, methods and update schedule. The Observatory displays published snapshots; loading the page does not start data collection.
 
+## Defence Macro
+
+The [Defence Macro widget](https://defenceeconomist.github.io/observatory/#panel-macro) reads the dashboard’s compact [summary](https://defenceeconomist.github.io/defencemacro/summary.json) and map preview. Choose an economy to see its military spending, GDP growth and inflation for the same year. The market figures have separate observation dates. The links preserve the selected economy and year. The LAN portal uses its local release. Public and tunnel hosts use GitHub Pages.
+
 ## Defence Supplier Prices
 
-The fourth module reads quarterly factory-gate index values and the snapshot and expected update dates from [Defence Supplier Prices](https://defenceeconomist.github.io/defence-supplier-prices/data.json). It links directly to the scrollable dashboard and filtered explorer. Local deployments use `/ons-defence-prices/`.
+The supplier prices module reads quarterly factory-gate index values and the snapshot and expected update dates from [Defence Supplier Prices](https://defenceeconomist.github.io/defence-supplier-prices/data.json). It links directly to the scrollable dashboard and filtered explorer. Local deployments use `/ons-defence-prices/`.
 
 ## Repository layout
 
-- `site/` — the small Observatory homepage, its four data widgets and styles.
+- `site/` — the small Observatory homepage, its five data widgets and styles.
 - `site/adapters.js` — selects each module's public JSON URL or its Mac mini route.
 - `scripts/release.py` — assembles and validates the lightweight Pages release.
 - `scripts/publish-pages.py` — builds the deployable release into `public/`.

@@ -65,6 +65,28 @@ export function parliament(data) {
  const dates=[date(data?.commons?.fetchedAt),date(data?.questions?.fetchedAt)].filter(Boolean).sort();
  return {members:members.length,questions,sourceDate:dates.at(-1)??null,warnings:[]};
 }
+// The tunnel cannot serve the LAN research dashboard. Other hosts use the public snapshot.
+export function macroRoot(host=globalThis.location?.hostname) {
+ return ['localhost','127.0.0.1','luke-mac-mini.local','192.168.86.50'].includes(host)
+  ? '/defencemacro/' : 'https://defenceeconomist.github.io/defencemacro/';
+}
+export function macroSummary(data) {
+ const day=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&date(value);
+ const quote=row=>Array.isArray(row)&&day(row[0])&&Number.isFinite(row[1])&&row[1]>0;
+ if(data?.schema!==1||!day(data.sourceDate)||!Number.isInteger(data.year)||data.year<2010||
+    !quote(data.brent)||!quote(data.sterling)||!data.countries?.GBR){
+  throw new Error('Defence Macro summary unavailable.');
+ }
+ const countries=Object.entries(data.countries).map(([code,c])=>{
+  if(!/^[A-Z]{3}$/.test(code)||!c?.name||typeof c.name!=='string'||
+     ['burden','spend','growth','inflation'].some(k=>c[k]!=null&&!Number.isFinite(c[k]))) {
+   throw new Error('Invalid Defence Macro country.');
+  }
+  return {...c,code};
+ }).sort((a,b)=>a.name.localeCompare(b.name,'en-GB'));
+ return {countries,year:data.year,brent:data.brent,sterling:data.sterling,sourceDate:data.sourceDate,retained:!!data.retained};
+}
+
 function moduleUrls() {
  const host=location.hostname;
  const localHost=host==='localhost'||host==='127.0.0.1'||host==='luke-mac-mini.local'||host==='192.168.86.50'||host.endsWith('.local')||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
@@ -81,7 +103,7 @@ function moduleUrls() {
  };
 }
 export function moduleLinks() {
- const urls=moduleUrls();return {suppliers:urls.supplierPage,dpe:urls.dpePage,parliament:urls.parliamentPage,prices:urls.pricesPage,explorer:urls.pricesPage+'explorer.html'};
+ const urls=moduleUrls();return {macro:macroRoot(),suppliers:urls.supplierPage,dpe:urls.dpePage,parliament:urls.parliamentPage,prices:urls.pricesPage,explorer:urls.pricesPage+'explorer.html'};
 }
 async function loadParliament(options) { return parliament(await readJson(moduleUrls().parliament,options)); }
 
@@ -272,6 +294,7 @@ export function priceSummary(data) {
  return {sourceDate,expectedAfter,count:data.series.length,quarter,indices};
 }
 export const loaders = {
+ macro:async options=>macroSummary(await readJson(macroRoot()+'summary.json',options)),
  prices:async options=>priceSummary(await readJson(moduleUrls().pricesPage+'data.json',options)),
  suppliers:async options=>suppliers(await readJson(moduleUrls().suppliers,options)),
  journal:loadJournal,

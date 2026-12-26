@@ -5,17 +5,28 @@
 <meta name="description" content="A small collection of defence economics data and tools.">
 <meta name="theme-color" content="#122b3b"><title>Defence Economics Observatory</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=20261224-1">
-<script type="module" src="./app.js?v=20261224-1"></script>
+<link rel="stylesheet" href="./styles.css?v=20261226-3">
+<script type="module" src="./app.js?v=20261226-3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><nav class="home-link" aria-label="Main"><a href="../">← Home</a> · <a href="../atlas/">Defence Atlas</a></nav><span class="brand">Defence Economics<small>OBSERVATORY</small></span></header>
 <main id="main">
-<section class="hero"><div><p class="eyebrow">FOUR DATA MODULES</p><h1>Defence economics,<br>in view.</h1><p class="intro">Track market movements and supplier costs, browse journal research and follow parliamentary scrutiny.</p></div></section>
+<section class="hero"><div><p class="eyebrow">FIVE DATA MODULES</p><h1>Defence economics,<br>in view.</h1><p class="intro">Compare military spending and economic indicators, track market movements and supplier costs, browse journal research and follow parliamentary scrutiny.</p></div></section>
 <section id="modules" class="resource-section" aria-labelledby="modules-title">
  <div class="section-head"><div><p class="eyebrow">MODULES</p><h2 id="modules-title">Explore the Observatory</h2></div><button id="refresh" class="quiet" type="button">Refresh data</button></div>
  <div class="summary-grid">
+  <article class="summary" id="panel-macro" aria-labelledby="title-macro">
+   <div class="panel-heading"><span class="panel-label">GLOBAL INDICATORS</span><span class="state" id="state-macro" role="status">Loading</span></div>
+   <div class="macro-head"><h3 id="title-macro">Defence Macro</h3>
+    <label>Economy <select id="macro-country" disabled><option value="GBR">United Kingdom</option></select></label>
+   </div>
+   <div class="panel-content" id="content-macro"><p class="placeholder">Loading defence spending and economic indicators…</p></div>
+   <div class="price-links">
+    <a class="panel-link" id="link-macro" href="https://defenceeconomist.github.io/defencemacro/">Open Defence Macro</a>
+    <a class="panel-link" id="link-macro-rankings" href="https://defenceeconomist.github.io/defencemacro/#rankings">Compare global rankings</a>
+   </div>
+  </article>
   <article class="summary" id="panel-suppliers" aria-labelledby="title-suppliers"><div class="panel-heading"><span class="panel-label">MARKETS</span><span class="state" id="state-suppliers" role="status">Loading</span></div><h3 id="title-suppliers">Stock Price Monitor</h3><div class="panel-content" id="content-suppliers"><p class="placeholder">Loading module JSON…</p></div><a class="panel-link" id="link-suppliers" href="https://defenceeconomist.github.io/stockmonitor/">Open Stock Price Monitor</a></article>
   <article class="summary" id="panel-journal" aria-labelledby="title-journal"><div class="panel-heading"><span class="panel-label">RESEARCH</span><span class="state" id="state-journal" role="status">Loading</span></div><h3 id="title-journal">Defence and Peace Economics</h3><div class="panel-content" id="content-journal"><p class="placeholder">Loading module JSON…</p></div><a class="panel-link" id="link-journal" href="https://defenceeconomist.github.io/dpeindex/">Open journal index</a></article>
   <article class="summary" id="panel-prices" aria-labelledby="title-prices">
